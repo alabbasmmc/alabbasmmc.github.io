@@ -370,18 +370,20 @@ footer .wrap { display: flex; gap: 14px; justify-content: space-between; flex-wr
 /* ===================================================================
    ONLY CHANGE THIS: Google Apps Script Web app URL (ends with /exec)
    =================================================================== */
-const API_URL = 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwivQMd3hF7wTzAYKLAmCnnTKrbAzyecukgDpmVpPqLaVR6z0_1zp26i8Flx2uivssLsg/exec';
+const API = String(API_URL).trim().replace(/\/+$/, '');   // aage peeche space / aakhir ka / ho to bhi chale
+const API_OK = /^https:\/\/script\.google\.com\/.+\/exec\/?$/.test(API);
 
 (function () {
     const $ = id => document.getElementById(id);
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const ready = /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API_URL);
+    const ready = API_OK;
     $('yr').textContent = new Date().getFullYear();
     let doctors = [], pickDate = '', busy = false;
 
-    const get = q => fetch(API_URL + '?' + new URLSearchParams(q)).then(r => r.json());
+    const get = q => fetch(API + '?' + new URLSearchParams(q)).then(r => r.json());
     // text/plain = "simple request" — Google Script ke sath CORS ka masla nahi
-    const post = d => fetch(API_URL, { method: 'POST', body: JSON.stringify(d) }).then(r => r.json());
+    const post = d => fetch(API, { method: 'POST', body: JSON.stringify(d) }).then(r => r.json());
     const fmtDate = ymd => { const d = new Date(ymd + 'T00:00:00'); return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }); };
     const shortDate = (ymd, i) => i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : new Date(ymd + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
     const normMob = m => { let d = String(m || '').replace(/\D+/g, ''); if (d.indexOf('0092') === 0) d = d.slice(4); if (d.length === 12 && d.indexOf('92') === 0) d = '0' + d.slice(2); if (d.length === 10 && d[0] === '3') d = '0' + d; return d; };
