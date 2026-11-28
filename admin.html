@@ -238,6 +238,7 @@ function start() {
         busy(false);
         if (!r.ok) { if (!r.relogin) toast(r.error, true); return; }
         DATA = r;
+        Object.keys(FORMS).forEach(t => { DATA.content[t] = DATA.content[t] || []; });   // purana Code.gs ho to bhi na toote
         $('login').classList.add('hide'); $('app').classList.remove('hide');
         counts(); go(location.hash.slice(1) || 'dash');
     });
