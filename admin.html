@@ -179,7 +179,9 @@ textarea.in { min-height: 90px; resize: vertical; line-height: 1.5; }
 /* ===================================================================
    ONLY CHANGE THIS: same Google Apps Script URL as in index.html
    =================================================================== */
-const API_URL = 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwivQMd3hF7wTzAYKLAmCnnTKrbAzyecukgDpmVpPqLaVR6z0_1zp26i8Flx2uivssLsg/exec';
+const API = String(API_URL).trim().replace(/\/+$/, '');   // aage peeche space / aakhir ka / ho to bhi chale
+const API_OK = /^https:\/\/script\.google\.com\/.+\/exec\/?$/.test(API);
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -191,7 +193,7 @@ let TOKEN = '', DATA = null, PAGE = 'dash', saving = false;
 function api(d, quiet) {
     if (!quiet) busy(true);
     d.token = TOKEN;
-    return fetch(API_URL, { method: 'POST', body: JSON.stringify(d) }).then(r => r.json())
+    return fetch(API, { method: 'POST', body: JSON.stringify(d) }).then(r => r.json())
         .catch(() => ({ ok: false, error: 'Network problem. Check internet and try again.' }))
         .then(r => {
             if (!quiet) busy(false);
@@ -208,7 +210,7 @@ function toast(m, err) {
 /* ---------- Login ---------- */
 $('loginForm').addEventListener('submit', e => {
     e.preventDefault();
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API_URL)) { $('loginErr').textContent = 'API_URL is not set in admin.html.'; return; }
+    if (!API_OK) { $('loginErr').textContent = 'API_URL in admin.html is not right. It should start with https://script.google.com/ and end with /exec. Now it is: ' + (API.slice(0, 70) || '(empty)'); return; }
     $('loginErr').textContent = ''; $('loginBtn').disabled = true;
     api({ action: 'login', password: $('pw').value }, true).then(r => {
         $('loginBtn').disabled = false;
