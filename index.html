@@ -146,20 +146,50 @@ footer .wrap { display: flex; gap: 14px; justify-content: space-between; flex-wr
 .float { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: none; }
 @media (max-width: 900px) { .float { display: inline-flex; } }
 @media print { header.nav, .top, .float, footer, section:not(#book), .side, #bookForm, .sh { display: none !important; } #book { padding: 0; } .panel { box-shadow: none; border: 0; } }
+/* ---- v2: admin se aane wala content ---- */
+.annc { background: #fef3c7; color: #92400e; font-weight: 600; font-size: .9rem; text-align: center; padding: 9px 16px; border-bottom: 1px solid #fde68a; }
+.brand .lg.img { background: #fff center/cover no-repeat; box-shadow: 0 4px 12px rgba(15,23,42,.12); }
+.hcard .ph { margin: -24px -24px 18px; height: 190px; border-radius: 24px 24px 0 0; background: #e2e8f0 center/cover no-repeat; }
+.svc .pic { margin: -22px -22px 16px; height: 150px; border-radius: var(--r) var(--r) 0 0; background: #e2e8f0 center/cover no-repeat; }
+.doc .av.ph { background: #e2e8f0 center/cover no-repeat; width: 84px; height: 84px; border-radius: 20px; }
+.doc .ql { font-size: .8rem; color: var(--muted); }
+.doc .ab { font-size: .84rem; color: var(--text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.news { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+.news .pic { height: 170px; background: #e2e8f0 center/cover no-repeat; }
+.news .b { padding: 18px; } .news time { font-size: .78rem; color: var(--blue); font-weight: 700; }
+.news h3 { margin: 4px 0 6px; font-size: 1.02rem; color: var(--ink); } .news p { margin: 0; font-size: .9rem; color: var(--muted); white-space: pre-line; }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.gal a { position: relative; display: block; aspect-ratio: 4/3; border-radius: 16px; overflow: hidden; background: #e2e8f0 center/cover no-repeat; }
+.gal a span { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; color: #fff; font-size: .84rem; font-weight: 600; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
+.lb { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
+.lb.on { display: flex; } .lb img { max-width: 100%; max-height: 82vh; border-radius: 12px; } .lb p { color: #e2e8f0; margin: 12px 0 0; }
+.lb button { position: absolute; top: 14px; right: 18px; background: none; border: 0; color: #fff; font-size: 30px; cursor: pointer; }
+.faq { max-width: 820px; margin: 0 auto; display: grid; gap: 10px; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.faq summary { font-weight: 700; color: var(--ink); cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: center; }
+.faq summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; color: var(--blue); } .faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 10px 0 0; color: var(--muted); white-space: pre-line; }
+.panels { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.panels span { background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 6px 14px; font-size: .84rem; font-weight: 600; color: var(--navy); }
+.about .photo { border-radius: 22px; min-height: 300px; background: #e2e8f0 center/cover no-repeat; }
+.soc { display: flex; gap: 10px; } .soc a { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; color: #cbd5e1; text-decoration: none; }
+.soc a:hover { background: rgba(255,255,255,.18); color: #fff; }
 </style>
 </head>
 <body>
 
+<div class="annc" id="annc" style="display:none"></div>
 <div class="top"><div class="wrap">
-    <span><i class="fas fa-location-dot"></i>Near Malkani Petrol Pump, Chachro Road, Umerkot</span>
-    <span><i class="fas fa-phone"></i><a href="tel:03481102905">0348-1102905</a></span>
-    <span class="em"><i class="fas fa-truck-medical" style="color:#fecaca"></i>Emergency? Come straight to Casualty</span>
+    <span><i class="fas fa-location-dot"></i><span data-s="address">Near Malkani Petrol Pump, Chachro Road, Umerkot</span></span>
+    <span><i class="fas fa-phone"></i><a data-tel href="tel:03481102905" data-s="phone">0348-1102905</a></span>
+    <span id="topHours" style="display:none"><i class="fas fa-clock"></i><span data-s="opd_hours"></span></span>
+    <span class="em"><i class="fas fa-truck-medical" style="color:#fecaca"></i><span data-s="emergency_text">Emergency? Come straight to Casualty</span></span>
 </div></div>
 
 <header class="nav"><div class="wrap">
-    <a class="brand" href="#home"><span class="lg"><i class="fas fa-plus"></i></span><span><b>Al-Abbas Medical Centre</b><small>Umerkot, Sindh</small></span></a>
+    <a class="brand" href="#home"><span class="lg" id="logo"><i class="fas fa-plus"></i></span><span><b data-s="name">Al-Abbas Medical Centre</b><small data-s="city">Umerkot, Sindh</small></span></a>
     <nav class="links" id="links">
-        <a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#book">Book Token</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#book">Book Token</a><a href="#news" id="navNews" style="display:none">News</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <a href="#book" class="btn pri"><i class="fas fa-ticket"></i> Book OPD Token</a>
     <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
@@ -167,21 +197,22 @@ footer .wrap { display: flex; gap: 14px; justify-content: space-between; flex-wr
 
 <section class="hero" id="home"><div class="wrap">
     <div>
-        <span class="tag"><i class="fas fa-circle-check"></i> Book your OPD token from home</span>
-        <h1>Care you can trust,<br><span>close to home.</span></h1>
-        <p class="lead">Specialist OPD, laboratory, X-ray, ultrasound, operation theatre, labour room and indoor admission — all under one roof in Umerkot.</p>
-        <p class="ur">گھر بیٹھے اپنا او پی ڈی ٹوکن بک کریں اور اپنی باری پر آئیں</p>
+        <span class="tag"><i class="fas fa-circle-check"></i> <span data-s="hero_badge">Book your OPD token from home</span></span>
+        <h1><span data-s="hero_title" style="color:inherit">Care you can trust,</span><br><span data-s="hero_highlight">close to home.</span></h1>
+        <p class="lead" data-s="hero_text">Specialist OPD, laboratory, X-ray, ultrasound, operation theatre, labour room and indoor admission — all under one roof in Umerkot.</p>
+        <p class="ur" data-s="hero_urdu">گھر بیٹھے اپنا او پی ڈی ٹوکن بک کریں اور اپنی باری پر آئیں</p>
         <div class="cta">
             <a href="#book" class="btn pri"><i class="fas fa-ticket"></i> Book OPD Token</a>
-            <a href="tel:03481102905" class="btn ghost"><i class="fas fa-phone"></i> Call 0348-1102905</a>
+            <a data-tel href="tel:03481102905" class="btn ghost"><i class="fas fa-phone"></i> Call <span data-s="phone">0348-1102905</span></a>
         </div>
         <div class="facts">
             <div><b>OPD</b><span>Specialist doctors</span></div>
             <div><b>Lab · X-ray · U/S</b><span>Tests under one roof</span></div>
-            <div><b>Panel</b><span>State Life &amp; other panels</span></div>
+            <div><b>Panel</b><span id="factPanel">State Life &amp; other panels</span></div>
         </div>
     </div>
     <div class="hcard">
+        <div class="ph" id="heroImg" style="display:none"></div>
         <h3>How online token works</h3>
         <span class="note">آن لائن ٹوکن کیسے لیں</span>
         <ol class="steps">
@@ -196,7 +227,7 @@ footer .wrap { display: flex; gap: 14px; justify-content: space-between; flex-wr
 
 <section id="services"><div class="wrap">
     <div class="sh"><span class="k">Our services</span><h2>Everything you need, in one place</h2><p>From the first check-up to tests, surgery and admission.</p></div>
-    <div class="grid g4">
+    <div class="grid g4" id="svcGrid">
         <div class="svc"><i class="fas fa-user-doctor"></i><h3>Specialist OPD</h3><p>Consultants in different specialities on fixed days. Book your token online.</p></div>
         <div class="svc"><i class="fas fa-flask-vial"></i><h3>Laboratory</h3><p>Blood, urine and other routine and special tests with printed reports.</p></div>
         <div class="svc"><i class="fas fa-x-ray"></i><h3>X-Ray</h3><p>X-ray for chest, bones and other examinations.</p></div>
@@ -271,50 +302,75 @@ footer .wrap { display: flex; gap: 14px; justify-content: space-between; flex-wr
     </div>
 </div></section>
 
+<section class="alt" id="news" style="display:none"><div class="wrap">
+    <div class="sh"><span class="k">News &amp; notices</span><h2>Latest from the hospital</h2></div>
+    <div class="grid g3" id="newsGrid"></div>
+</div></section>
+
+<section id="gallery" style="display:none"><div class="wrap">
+    <div class="sh"><span class="k">Gallery</span><h2>Inside our hospital</h2></div>
+    <div class="gal" id="galGrid"></div>
+</div></section>
+
 <section class="alt" id="about"><div class="wrap about">
     <div>
-        <div class="sh" style="text-align:left;margin:0"><span class="k">About us</span><h2>Al-Abbas Medical Centre, Umerkot</h2></div>
-        <p>We are a community hospital in Umerkot serving patients from the city and nearby villages. Our team of consultants, nurses and technicians work together so that a patient can see the doctor, get tests done and be treated in one place.</p>
-        <ul>
+        <div class="sh" style="text-align:left;margin:0"><span class="k">About us</span><h2 data-s="about_title">Al-Abbas Medical Centre, Umerkot</h2></div>
+        <p data-s="about_text" style="white-space:pre-line">We are a community hospital in Umerkot serving patients from the city and nearby villages. Our team of consultants, nurses and technicians work together so that a patient can see the doctor, get tests done and be treated in one place.</p>
+        <ul id="aboutPts">
             <li><i class="fas fa-circle-check"></i> Specialist OPD with fixed days for each doctor</li>
             <li><i class="fas fa-circle-check"></i> In-house lab, X-ray and ultrasound</li>
             <li><i class="fas fa-circle-check"></i> Operation theatre and labour room</li>
             <li><i class="fas fa-circle-check"></i> Panel patients welcome (State Life and others)</li>
         </ul>
+        <div class="panels" id="panels"></div>
     </div>
-    <div class="pan">
-        <div class="row"><i class="fas fa-ticket"></i><div><b>Book OPD token online</b><span>No need to wait in a long line.</span></div></div>
-        <div class="row"><i class="fas fa-file-medical"></i><div><b>Printed lab reports</b><span>Clear reports with normal ranges.</span></div></div>
-        <div class="row"><i class="fas fa-building-shield"></i><div><b>Panel &amp; health card</b><span>Ask the reception about your panel.</span></div></div>
+    <div id="aboutRight">
+        <div class="pan">
+            <div class="row"><i class="fas fa-ticket"></i><div><b>Book OPD token online</b><span>No need to wait in a long line.</span></div></div>
+            <div class="row"><i class="fas fa-file-medical"></i><div><b>Printed lab reports</b><span>Clear reports with normal ranges.</span></div></div>
+            <div class="row"><i class="fas fa-building-shield"></i><div><b>Panel &amp; health card</b><span>Ask the reception about your panel.</span></div></div>
+        </div>
     </div>
 </div></section>
 
-<section id="contact"><div class="wrap">
+<section id="faq" style="display:none"><div class="wrap">
+    <div class="sh"><span class="k">Questions</span><h2>Frequently asked questions</h2></div>
+    <div class="faq" id="faqList"></div>
+</div></section>
+
+<section class="alt" id="contact"><div class="wrap">
     <div class="sh"><span class="k">Contact</span><h2>Visit or call us</h2></div>
     <div class="contact">
         <div class="pan" style="background:#fff">
-            <div class="row"><i class="fas fa-location-dot"></i><div><b>Address</b><span>Near Malkani Petrol Pump, Chachro Road, Umerkot, Sindh</span></div></div>
-            <div class="row"><i class="fas fa-phone"></i><div><b>Phone</b><span><a href="tel:03481102905">0348-1102905</a></span></div></div>
-            <div class="row"><i class="fab fa-whatsapp"></i><div><b>WhatsApp</b><span><a href="https://wa.me/923481102905" target="_blank" rel="noopener">Message us on WhatsApp</a></span></div></div>
+            <div class="row"><i class="fas fa-location-dot"></i><div><b>Address</b><span data-s="address" style="white-space:pre-line">Near Malkani Petrol Pump, Chachro Road, Umerkot, Sindh</span></div></div>
+            <div class="row"><i class="fas fa-phone"></i><div><b>Phone</b><span><a data-tel href="tel:03481102905" data-s="phone">0348-1102905</a></span></div></div>
+            <div class="row" id="cWa"><i class="fab fa-whatsapp"></i><div><b>WhatsApp</b><span><a id="waLink" href="https://wa.me/923481102905" target="_blank" rel="noopener">Message us on WhatsApp</a></span></div></div>
+            <div class="row" id="cMail" style="display:none"><i class="fas fa-envelope"></i><div><b>Email</b><span><a id="mailLink" href="#"></a></span></div></div>
+            <div class="row" id="cHours" style="display:none"><i class="fas fa-clock"></i><div><b>OPD hours</b><span data-s="opd_hours"></span></div></div>
             <div class="row"><i class="fas fa-truck-medical"></i><div><b>Emergency</b><span>Come straight to Casualty.</span></div></div>
-            <a class="btn pri" href="https://www.google.com/maps/search/?api=1&query=Al-Abbas+Medical+Centre+Chachro+Road+Umerkot" target="_blank" rel="noopener" style="justify-content:center"><i class="fas fa-diamond-turn-right"></i> Get directions</a>
+            <a class="btn pri" id="dirLink" href="https://www.google.com/maps/search/?api=1&query=Al-Abbas+Medical+Centre+Chachro+Road+Umerkot" target="_blank" rel="noopener" style="justify-content:center"><i class="fas fa-diamond-turn-right"></i> Get directions</a>
         </div>
-        <div class="map"><iframe loading="lazy" title="Map" src="https://www.google.com/maps?q=Al-Abbas+Medical+Centre+Chachro+Road+Umerkot&output=embed"></iframe></div>
+        <div class="map"><iframe id="mapFrame" loading="lazy" title="Map" src="https://www.google.com/maps?q=Al-Abbas+Medical+Centre+Chachro+Road+Umerkot&output=embed"></iframe></div>
     </div>
 </div></section>
 
 <footer><div class="wrap">
-    <span>© <span id="yr"></span> Al-Abbas Medical Centre, Umerkot</span>
-    <span><a href="#book">Book OPD token</a> · <a href="tel:03481102905">0348-1102905</a></span>
+    <div>
+        <div>© <span id="yr"></span> <span data-s="name">Al-Abbas Medical Centre</span>, <span data-s="city">Umerkot</span></div>
+        <div id="ftText" style="margin-top:6px;display:none;white-space:pre-line"></div>
+    </div>
+    <div class="soc" id="soc"></div>
+    <span><a href="#book">Book OPD token</a> · <a data-tel href="tel:03481102905" data-s="phone">0348-1102905</a></span>
 </div></footer>
 
 <a href="#book" class="btn pri float"><i class="fas fa-ticket"></i> Book token</a>
+<div class="lb" id="lb"><button onclick="this.parentNode.classList.remove('on')">&times;</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
 
 <script>
 /* ===================================================================
    ONLY CHANGE THIS: Google Apps Script Web app URL (ends with /exec)
    =================================================================== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbwivQMd3hF7wTzAYKLAmCnnTKrbAzyecukgDpmVpPqLaVR6z0_1zp26i8Flx2uivssLsg/exec';
+const API_URL = 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE';
 
 (function () {
     const $ = id => document.getElementById(id);
@@ -332,22 +388,92 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwivQMd3hF7wTzAYKLAmCnn
     const initials = n => String(n).replace(/^(dr\.?|prof\.?)\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('');
     function showErr(m) { const e = $('fErr'); e.textContent = m || ''; e.style.display = m ? 'block' : 'none'; }
 
-    /* ---------- Doctors ---------- */
+    /* ---------- Doctors (admin profiles + online token doctors) ---------- */
+    let profiles = [], booking = [];
+    const docPhone = () => SITE.phone || '0348-1102905';
     function drawDoctors() {
         const g = $('docGrid');
-        if (!doctors.length) { g.innerHTML = '<div class="note" style="grid-column:1/-1;text-align:center">Doctor list will appear here soon. Please call <a href="tel:03481102905">0348-1102905</a>.</div>'; return; }
-        g.innerHTML = doctors.map(d =>
-            '<div class="doc"><div class="av">' + esc(initials(d.name)) + '</div><div><h3>' + esc(d.name) + '</h3>' + (d.specialty ? '<div class="sp">' + esc(d.specialty) + '</div>' : '') + '</div>' +
-            '<div class="meta"><span><i class="fas fa-calendar-days"></i>' + esc(d.days ? d.days.split(',').join(', ') : 'All days') + '</span>' +
+        const linked = {};
+        profiles.forEach(p => { if (p.booking_id) linked[p.booking_id] = p; });
+        const bk = id => booking.find(d => d.id === id);
+        // admin wale doctors pehle, phir online token wale jin ka profile nahi bana
+        const cards = profiles.map(p => ({ name: p.name, specialty: p.specialty, qualification: p.qualification, about: p.about, photo: p.photo,
+            days: p.days || (bk(p.booking_id) || {}).days || '', timing: p.timing || (bk(p.booking_id) || {}).timing || '', bookId: bk(p.booking_id) ? p.booking_id : '' }))
+            .concat(booking.filter(d => !linked[d.id]).map(d => ({ name: d.name, specialty: d.specialty, days: d.days, timing: d.timing, bookId: d.id })));
+        if (!cards.length) { g.innerHTML = '<div class="note" style="grid-column:1/-1;text-align:center">Doctor list will appear here soon. Please call <a href="tel:' + esc(docPhone()) + '">' + esc(docPhone()) + '</a>.</div>'; }
+        else g.innerHTML = cards.map(d =>
+            '<div class="doc">' + (d.photo ? '<div class="av ph" style="background-image:url(\'' + esc(d.photo) + '\')"></div>' : '<div class="av">' + esc(initials(d.name)) + '</div>') +
+            '<div><h3>' + esc(d.name) + '</h3>' + (d.specialty ? '<div class="sp">' + esc(d.specialty) + '</div>' : '') + (d.qualification ? '<div class="ql">' + esc(d.qualification) + '</div>' : '') + '</div>' +
+            (d.about ? '<div class="ab">' + esc(d.about) + '</div>' : '') +
+            '<div class="meta"><span><i class="fas fa-calendar-days"></i>' + esc(d.days ? d.days.split(',').join(', ') : 'Please ask the reception') + '</span>' +
             (d.timing ? '<span><i class="fas fa-clock"></i>' + esc(d.timing) + '</span>' : '') + '</div>' +
-            '<button class="btn pri" data-doc="' + esc(d.id) + '"><i class="fas fa-ticket"></i> Book token</button></div>').join('');
-        $('fDoc').innerHTML = '<option value="">— Choose doctor —</option>' + doctors.map(d => '<option value="' + esc(d.id) + '">' + esc(d.name) + (d.specialty ? ' — ' + esc(d.specialty) : '') + '</option>').join('');
+            (d.bookId ? '<button class="btn pri" data-doc="' + esc(d.bookId) + '"><i class="fas fa-ticket"></i> Book token</button>'
+                      : '<a class="btn ghost" href="tel:' + esc(docPhone()) + '" style="justify-content:center"><i class="fas fa-phone"></i> Call for appointment</a>') + '</div>').join('');
+        const label = d => { const p = linked[d.id]; return (p ? p.name : d.name) + ((p && p.specialty) || d.specialty ? ' — ' + ((p && p.specialty) || d.specialty) : ''); };
+        $('fDoc').innerHTML = booking.length ? '<option value="">— Choose doctor —</option>' + booking.map(d => '<option value="' + esc(d.id) + '">' + esc(label(d)) + '</option>').join('')
+            : '<option value="">No doctor is taking online tokens right now</option>';
     }
     $('docGrid').addEventListener('click', e => {
         const b = e.target.closest('[data-doc]'); if (!b) return;
         $('fDoc').value = b.dataset.doc; loadDates();
         $('book').scrollIntoView({ behavior: 'smooth' });
     });
+
+    /* ---------- Website content (admin panel se) ---------- */
+    let SITE = {};
+    const lines = t => String(t || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    function renderSite(r) {
+        const s = SITE = r.site || {};
+        document.querySelectorAll('[data-s]').forEach(el => { const v = s[el.dataset.s]; if (v !== undefined && v !== null && String(v).trim() !== '') el.textContent = v; });
+        const tel = 'tel:' + String(s.phone || '').replace(/[^\d+]/g, '');
+        if (s.phone) document.querySelectorAll('[data-tel]').forEach(a => a.href = tel);
+        if (s.name) document.title = s.name + (s.city ? ' ' + s.city.split(',')[0] : '') + ' — Book OPD Token Online';
+        if (s.announcement) { $('annc').textContent = s.announcement; $('annc').style.display = 'block'; }
+        if (s.logo) { const l = $('logo'); l.classList.add('img'); l.style.backgroundImage = 'url("' + s.logo + '")'; l.innerHTML = ''; }
+        if (s.hero_image) { $('heroImg').style.backgroundImage = 'url("' + s.hero_image + '")'; $('heroImg').style.display = 'block'; }
+        if (s.opd_hours) { $('topHours').style.display = ''; $('cHours').style.display = ''; }
+        const wa = String(s.whatsapp || '').replace(/\D/g, '');
+        if (wa) $('waLink').href = 'https://wa.me/' + wa; else $('cWa').style.display = 'none';
+        if (s.email) { $('mailLink').href = 'mailto:' + s.email; $('mailLink').textContent = s.email; $('cMail').style.display = ''; }
+        if (s.map_query) {
+            $('mapFrame').src = 'https://www.google.com/maps?q=' + encodeURIComponent(s.map_query) + '&output=embed';
+            $('dirLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.map_query);
+        }
+        if (lines(s.about_points).length) $('aboutPts').innerHTML = lines(s.about_points).map(x => '<li><i class="fas fa-circle-check"></i> ' + esc(x) + '</li>').join('');
+        const pn = lines(s.panels);
+        $('panels').innerHTML = pn.length ? pn.map(x => '<span><i class="fas fa-building-shield" style="color:var(--blue);margin-right:6px"></i>' + esc(x) + '</span>').join('') : '';
+        if (pn.length) $('factPanel').textContent = pn.length === 1 ? pn[0] + ' & more' : pn.slice(0, 2).join(', ') + (pn.length > 2 ? ' & more' : '');
+        if (s.about_image) $('aboutRight').innerHTML = '<div class="photo" style="background-image:url(\'' + esc(s.about_image) + '\')"></div>';
+        if (s.footer_text) { $('ftText').textContent = s.footer_text; $('ftText').style.display = 'block'; }
+        const soc = [['facebook', 'fa-facebook-f'], ['instagram', 'fa-instagram'], ['youtube', 'fa-youtube'], ['tiktok', 'fa-tiktok']].filter(x => /^https?:\/\//.test(s[x[0]] || ''));
+        $('soc').innerHTML = soc.map(x => '<a href="' + esc(s[x[0]]) + '" target="_blank" rel="noopener" aria-label="' + x[0] + '"><i class="fab ' + x[1] + '"></i></a>').join('');
+
+        // Services
+        if ((r.services || []).length) $('svcGrid').innerHTML = r.services.map(v =>
+            '<div class="svc">' + (v.image ? '<div class="pic" style="background-image:url(\'' + esc(v.image) + '\')"></div>' : '<i class="fas ' + esc(v.icon || 'fa-star') + '"></i>') +
+            '<h3>' + esc(v.title) + '</h3><p>' + esc(v.text) + '</p></div>').join('');
+        // News
+        if ((r.news || []).length) {
+            $('newsGrid').innerHTML = r.news.map(n => '<article class="news">' + (n.image ? '<div class="pic" style="background-image:url(\'' + esc(n.image) + '\')"></div>' : '') +
+                '<div class="b">' + (n.date ? '<time>' + esc(fmtDate(n.date)) + '</time>' : '') + '<h3>' + esc(n.title) + '</h3><p>' + esc(n.text) + '</p></div></article>').join('');
+            $('news').style.display = ''; $('navNews').style.display = '';
+        }
+        // Gallery
+        if ((r.gallery || []).length) {
+            $('galGrid').innerHTML = r.gallery.map(gp => '<a href="' + esc(gp.image) + '" data-cap="' + esc(gp.caption) + '" style="background-image:url(\'' + esc(gp.image) + '\')">' + (gp.caption ? '<span>' + esc(gp.caption) + '</span>' : '') + '</a>').join('');
+            $('gallery').style.display = '';
+        }
+        // FAQ
+        if ((r.faq || []).length) {
+            $('faqList').innerHTML = r.faq.map(f => '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>').join('');
+            $('faq').style.display = '';
+        }
+    }
+    $('galGrid').addEventListener('click', e => {
+        const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+        $('lbImg').src = a.getAttribute('href'); $('lbCap').textContent = a.dataset.cap || ''; $('lb').classList.add('on');
+    });
+    $('lb').addEventListener('click', e => { if (e.target.id === 'lb') $('lb').classList.remove('on'); });
 
     function loadDates() {
         pickDate = '';
@@ -415,19 +541,21 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwivQMd3hF7wTzAYKLAmCnn
 
     /* ---------- Start ---------- */
     if (!ready) {
-        doctors = []; drawDoctors();
+        profiles = []; booking = []; drawDoctors();
         $('fDoc').innerHTML = '<option value="">Online booking starting soon</option>';
         showErr('Online booking is not switched on yet. Please call 0348-1102905.');
         $('fBtn').disabled = true;
         return;
     }
-    get({ action: 'doctors' }).then(r => {
+    get({ action: 'site' }).then(r => {
         if (!r.ok) throw new Error(r.error);
-        doctors = r.doctors || [];
-        if (r.notice) { $('notice').textContent = r.notice; $('notice').style.display = 'block'; }
+        renderSite(r);
+        profiles = r.doctors || [];
+        booking = (r.booking && r.booking.doctors) || [];
+        if (r.booking && r.booking.notice) { $('notice').textContent = r.booking.notice; $('notice').style.display = 'block'; }
         drawDoctors();
         const pre = new URLSearchParams(location.search).get('doctor');
-        if (pre && doctors.some(d => d.id === pre)) { $('fDoc').value = pre; loadDates(); }
+        if (pre && booking.some(d => d.id === pre)) { $('fDoc').value = pre; loadDates(); }
     }).catch(() => {
         $('docGrid').innerHTML = '<div class="note" style="grid-column:1/-1;text-align:center">Could not load doctors. Please refresh, or call <a href="tel:03481102905">0348-1102905</a>.</div>';
         $('fDoc').innerHTML = '<option value="">Could not load — refresh the page</option>';
