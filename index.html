@@ -3,248 +3,382 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Al-Abbas Medical Centre Umerkot — Book OPD Token Online</title>
-<meta name="description" content="Al-Abbas Medical Centre, Umerkot. OPD, laboratory, X-ray, ultrasound, operation theatre, labour room and indoor admission. Book your OPD token online.">
-<meta name="theme-color" content="#0f3b7a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M26 14h12v12h12v12H38v12H26V38H14V26h12z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Al-Abbas Medical Centre Umerkot — Hospital, OPD &amp; Online Token</title>
+<meta name="description" content="Al-Abbas Medical Centre, Umerkot. Specialist OPD, laboratory, X-ray, ultrasound, operation theatre, labour room and indoor admission. Book your OPD token online.">
+<meta name="theme-color" content="#0a2a5e">
+<meta property="og:title" content="Al-Abbas Medical Centre, Umerkot">
+<meta property="og:description" content="Specialist OPD, lab, X-ray, ultrasound, OT, labour room. Book your OPD token online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231565c0'/%3E%3Cpath d='M26 14h12v12h12v12H38v12H26V38H14V26h12z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-/* ============ CHANGE THESE ONLY ============ */
-/* (contact details are in the HTML below — search "0348") */
 :root {
-    --navy: #0b2e63; --blue: #1d4ed8; --blue-2: #2563eb; --sky: #e8f0fe; --sky-2: #f4f8ff;
-    --ink: #0f172a; --text: #334155; --muted: #64748b; --line: #e2e8f0;
-    --green: #16a34a; --red: #dc2626; --purple: #6d28d9;
-    --r: 18px;
+    --navy: #0a2a5e; --navy-2: #0d3577; --blue: #1565c0; --blue-2: #1e88e5; --sky: #e8f1fd; --sky-2: #f5f9ff;
+    --ink: #0b1b33; --text: #3b4a5e; --muted: #6b7a90; --line: #e3e9f2; --red: #d62839; --green: #12a150; --gold: #f5b301;
+    --r: 18px; --shadow: 0 18px 40px -22px rgba(10,42,94,.35);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--text); background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--text); background: #fff; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: Poppins, Inter, sans-serif; color: var(--ink); letter-spacing: -.01em; }
 a { color: var(--blue); }
-.ur { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; line-height: 2.1; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-
-/* Header */
-.top { background: var(--navy); color: #cbd5e1; font-size: .82rem; }
-.top .wrap { display: flex; gap: 18px; padding-top: 7px; padding-bottom: 7px; flex-wrap: wrap; }
-.top a { color: #fff; text-decoration: none; } .top i { color: #93c5fd; margin-right: 6px; }
-.top .em { margin-left: auto; color: #fecaca; font-weight: 700; }
-header.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-header.nav .wrap { display: flex; align-items: center; gap: 18px; height: 70px; }
-.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
-.brand .lg { width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(135deg, var(--blue), var(--navy)); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; box-shadow: 0 6px 16px rgba(29,78,216,.3); }
-.brand b { display: block; font-size: 1.04rem; line-height: 1.15; } .brand small { color: var(--muted); font-size: .76rem; }
-nav.links { margin-left: auto; display: flex; gap: 4px; }
-nav.links a { color: var(--text); text-decoration: none; font-weight: 600; font-size: .9rem; padding: 8px 12px; border-radius: 10px; }
-nav.links a:hover { background: var(--sky); color: var(--blue); }
-.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 12px; padding: 12px 20px; font-weight: 700; font-size: .95rem; cursor: pointer; text-decoration: none; font-family: inherit; transition: .15s; }
-.btn.pri { background: var(--blue); color: #fff; box-shadow: 0 8px 20px rgba(29,78,216,.28); } .btn.pri:hover { background: #1e40af; transform: translateY(-1px); }
-.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); } .btn.ghost:hover { border-color: #93c5fd; color: var(--blue); }
-.btn.wa { background: #16a34a; color: #fff; }
+img { max-width: 100%; display: block; }
+.ur { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; line-height: 2.2; }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; padding: 13px 24px; font-weight: 700; font-size: .95rem; cursor: pointer; text-decoration: none; font-family: inherit; transition: .2s; white-space: nowrap; }
+.btn.pri { background: var(--blue); color: #fff; box-shadow: 0 10px 24px -10px rgba(21,101,192,.7); } .btn.pri:hover { background: var(--navy-2); transform: translateY(-2px); }
+.btn.wht { background: #fff; color: var(--navy); } .btn.wht:hover { background: var(--sky); }
+.btn.out { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); } .btn.out:hover { background: rgba(255,255,255,.12); }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); } .btn.ghost:hover { border-color: var(--blue-2); color: var(--blue); }
+.btn.red { background: var(--red); color: #fff; }
 .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
-.menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 10px; width: 42px; height: 42px; font-size: 18px; color: var(--ink); }
-@media (max-width: 900px) {
-    nav.links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 10px 20px 16px; border-bottom: 1px solid var(--line); }
-    nav.links.open { display: flex; } .menu-btn { display: block; } header.nav .btn.pri { display: none; }
-    .top .em { margin-left: 0; }
-}
-
-/* Hero */
-.hero { background: radial-gradient(1200px 500px at 85% -10%, #dbeafe 0%, transparent 60%), linear-gradient(180deg, var(--sky-2), #fff); padding: 64px 0 56px; overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
-@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .hero { padding: 40px 0; } }
-.tag { display: inline-flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #bfdbfe; color: var(--blue); border-radius: 30px; padding: 6px 14px; font-size: .8rem; font-weight: 700; }
-.hero h1 { font-size: clamp(2rem, 4.3vw, 3.2rem); line-height: 1.12; color: var(--ink); margin: 16px 0 12px; letter-spacing: -.02em; }
-.hero h1 span { color: var(--blue); }
-.hero p.lead { font-size: 1.08rem; color: var(--muted); max-width: 560px; margin: 0 0 6px; }
-.hero .ur { font-size: 1.05rem; color: var(--navy); margin: 0 0 22px; text-align: left; direction: rtl; }
-.hero .cta { display: flex; gap: 10px; flex-wrap: wrap; }
-.hero .facts { display: flex; gap: 26px; margin-top: 30px; flex-wrap: wrap; }
-.hero .facts div b { display: block; font-size: 1.35rem; color: var(--ink); } .hero .facts div span { font-size: .82rem; color: var(--muted); }
-.hcard { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: 0 30px 60px -20px rgba(15,59,122,.25); position: relative; }
-.hcard h3 { margin: 0 0 4px; color: var(--ink); font-size: 1.05rem; }
-.hcard .steps { list-style: none; padding: 0; margin: 16px 0 18px; display: grid; gap: 12px; }
-.hcard .steps li { display: flex; gap: 12px; align-items: flex-start; font-size: .92rem; }
-.hcard .steps b { width: 28px; height: 28px; flex: none; border-radius: 9px; background: var(--sky); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: .82rem; }
-.ticket { border: 2px dashed #c4b5fd; background: #faf5ff; border-radius: 16px; padding: 14px; display: flex; gap: 14px; align-items: center; }
-.ticket .no { width: 64px; height: 64px; border-radius: 14px; background: var(--purple); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 800; }
-.ticket small { display: block; color: var(--muted); font-size: .76rem; }
-
-/* Sections */
-section { padding: 72px 0; }
-.sh { text-align: center; max-width: 680px; margin: 0 auto 38px; }
-.sh .k { color: var(--blue); font-weight: 800; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
-.sh h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--ink); margin: 6px 0 8px; letter-spacing: -.01em; }
-.sh p { color: var(--muted); margin: 0; }
-.grid { display: grid; gap: 18px; }
-.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 1000px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .g4, .g3 { grid-template-columns: 1fr; } }
-.svc { border: 1px solid var(--line); border-radius: var(--r); padding: 22px; background: #fff; transition: .2s; }
-.svc:hover { border-color: #93c5fd; box-shadow: 0 16px 36px -18px rgba(29,78,216,.35); transform: translateY(-3px); }
-.svc i { width: 48px; height: 48px; border-radius: 14px; background: var(--sky); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
-.svc h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--ink); } .svc p { margin: 0; font-size: .9rem; color: var(--muted); }
+section { padding: 84px 0; position: relative; }
 .alt { background: var(--sky-2); }
+.sh { max-width: 720px; margin: 0 auto 44px; text-align: center; }
+.sh .k { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+.sh .k::before, .sh .k::after { content: ""; width: 22px; height: 2px; background: var(--blue-2); border-radius: 2px; }
+.sh h2 { font-size: clamp(1.7rem, 3.2vw, 2.45rem); margin: 10px 0 10px; line-height: 1.2; }
+.sh p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+.sh.left { text-align: left; margin-left: 0; } .sh.left .k::after { display: none; }
+.grid { display: grid; gap: 22px; }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1050px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .g4, .g3, .g2 { grid-template-columns: 1fr; } section { padding: 60px 0; } }
+.hide { display: none !important; }
 
-/* Doctors */
-.doc { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-.doc .av { width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(135deg, #dbeafe, #eff6ff); color: var(--blue); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; }
-.doc h3 { margin: 0; font-size: 1.02rem; color: var(--ink); } .doc .sp { color: var(--blue); font-weight: 600; font-size: .86rem; }
-.doc .meta { font-size: .84rem; color: var(--muted); display: grid; gap: 4px; } .doc .meta i { width: 18px; color: #94a3b8; }
-.doc .btn { margin-top: auto; justify-content: center; padding: 10px; font-size: .88rem; }
-.skel { background: linear-gradient(90deg, #f1f5f9, #e2e8f0, #f1f5f9); background-size: 200% 100%; animation: sk 1.2s infinite; border-radius: var(--r); height: 210px; }
+/* ---------- Top bars ---------- */
+.annc { background: var(--gold); color: #3b2a00; font-weight: 700; font-size: .9rem; text-align: center; padding: 8px 16px; }
+.topbar { background: var(--navy); color: #c9d6ea; font-size: .84rem; }
+.topbar .wrap { display: flex; gap: 22px; align-items: center; min-height: 40px; flex-wrap: wrap; }
+.topbar a { color: #fff; text-decoration: none; } .topbar i { color: #7fb3ff; margin-right: 7px; }
+.topbar .r { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.topbar .soc a { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; }
+.topbar .soc a:hover { background: rgba(255,255,255,.1); } .topbar .soc i { margin: 0; color: #c9d6ea; }
+.topbar .em { background: var(--red); color: #fff; border-radius: 6px; padding: 4px 10px; font-weight: 700; margin-left: 8px; }
+.topbar .em i { color: #fff; }
+@media (max-width: 760px) { .topbar .hide-sm { display: none; } }
+
+header.nav { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.97); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); transition: box-shadow .2s; }
+header.nav.sc { box-shadow: 0 8px 30px -18px rgba(10,42,94,.45); }
+header.nav .wrap { display: flex; align-items: center; gap: 18px; height: 80px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-width: 0; }
+.brand .lg { width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, var(--blue-2), var(--navy)); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; flex: none; box-shadow: 0 8px 18px -8px rgba(21,101,192,.8); background-size: cover; background-position: center; }
+.brand .lg.img { background-color: #fff; box-shadow: 0 2px 10px rgba(10,42,94,.15); }
+.brand b { display: block; font-family: Poppins, sans-serif; font-size: 1.12rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand small { color: var(--muted); font-size: .78rem; letter-spacing: .04em; }
+nav.menu { margin-left: auto; display: flex; gap: 2px; align-items: center; }
+nav.menu > a, nav.menu .dd > button { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .93rem; padding: 10px 13px; border-radius: 10px; background: none; border: 0; cursor: pointer; font-family: inherit; display: inline-flex; gap: 6px; align-items: center; }
+nav.menu > a:hover, nav.menu .dd > button:hover, nav.menu a.act { color: var(--blue); background: var(--sky); }
+.dd { position: relative; }
+.dd .pop { position: absolute; top: calc(100% + 8px); left: 0; min-width: 230px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 8px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: .18s; }
+.dd:hover .pop, .dd.open .pop { opacity: 1; visibility: visible; transform: none; }
+.dd .pop a { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .9rem; }
+.dd .pop a i { width: 20px; color: var(--blue); } .dd .pop a:hover { background: var(--sky); }
+.menu-btn { display: none; margin-left: auto; width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 19px; color: var(--ink); }
+@media (max-width: 1080px) {
+    header.nav { backdrop-filter: none; background: #fff; }
+    nav.menu { position: fixed; inset: 0 0 0 auto; width: min(330px, 86vw); background: #fff; flex-direction: column; align-items: stretch; padding: 90px 18px 24px; gap: 4px; transform: translateX(100%); transition: .25s; box-shadow: -20px 0 50px rgba(10,42,94,.2); overflow-y: auto; }
+    nav.menu.open { transform: none; }
+    nav.menu .dd .pop { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 0 14px; display: none; }
+    nav.menu .dd.open .pop { display: block; }
+    nav.menu .navbtn { margin-top: 10px; }
+    .menu-btn { display: block; } header.nav .wrap > .btn { display: none; }
+    .brand b { font-size: 1rem; }
+}
+.scrim { position: fixed; inset: 0; background: rgba(10,27,51,.45); z-index: 55; display: none; } .scrim.on { display: block; }
+
+/* ---------- Hero slider ---------- */
+.hero { position: relative; height: min(640px, 82vh); min-height: 480px; overflow: hidden; background: var(--navy); }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; background-size: cover; background-position: center; }
+.slide.on { opacity: 1; z-index: 1; }
+.slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,24,56,.88) 0%, rgba(6,24,56,.62) 45%, rgba(6,24,56,.12) 100%); }
+.slide.noimg { background: radial-gradient(900px 500px at 85% 20%, rgba(30,136,229,.55), transparent 60%), radial-gradient(700px 400px at 10% 90%, rgba(18,161,80,.25), transparent 60%), linear-gradient(135deg, #0a2a5e, #0d3d8c); }
+.slide.noimg::before { content: ""; position: absolute; right: -60px; top: 50%; transform: translateY(-50%); width: 520px; height: 520px; opacity: .09; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M24 4h16v20h20v16H40v20H24V40H4V24h20z' fill='%23fff'/%3E%3C/svg%3E"); }
+.slide.noimg::after { display: none; }
+.slide .sin { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; color: #fff; padding-bottom: 60px; }
+.slide .sin > * { max-width: 680px; }
+.slide .tag { display: inline-flex; align-self: flex-start; gap: 8px; align-items: center; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 6px 14px; font-size: .82rem; font-weight: 600; backdrop-filter: blur(6px); }
+.slide h1, .slide h2 { color: #fff; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.1; margin: 18px 0 14px; }
+.slide h1 span { color: #8cc4ff; }
+.slide p { font-size: 1.08rem; color: #dbe7f7; margin: 0 0 8px; max-width: 560px; }
+.slide .ur { color: #cfe3ff; font-size: 1.05rem; text-align: left; margin-bottom: 18px; }
+.slide .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.slide.on .sin > * { animation: up .8s both; } .slide.on .sin > *:nth-child(2) { animation-delay: .08s; } .slide.on .sin > *:nth-child(3) { animation-delay: .16s; } .slide.on .sin > *:nth-child(4) { animation-delay: .24s; } .slide.on .sin > *:nth-child(5) { animation-delay: .32s; }
+@keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hnav { position: absolute; z-index: 5; bottom: 92px; right: max(20px, calc((100vw - 1220px) / 2 + 20px)); display: flex; gap: 10px; align-items: center; }
+.hnav button.ar { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; font-size: 15px; }
+.hnav button.ar:hover { background: rgba(255,255,255,.25); }
+.dots { display: flex; gap: 7px; margin-right: 6px; } .dots button { width: 9px; height: 9px; border-radius: 9px; border: 0; background: rgba(255,255,255,.45); cursor: pointer; padding: 0; transition: .25s; } .dots button.on { width: 28px; background: #fff; }
+@media (max-width: 640px) { .hero { height: auto; min-height: 600px; } .slide .sin { padding: 36px 20px 130px; } .hnav { bottom: 86px; left: 0; right: 0; justify-content: center; } .hnav .ar { display: none; } .slide h1, .slide h2 { font-size: 2rem; } }
+
+/* ---------- Quick actions ---------- */
+.quick { position: relative; z-index: 6; margin-top: -64px; }
+.quick .grid { background: #fff; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(10,42,94,.45); padding: 10px; gap: 0; }
+.qa { display: flex; gap: 14px; align-items: center; padding: 20px 20px; text-decoration: none; color: var(--ink); border-radius: 16px; transition: .2s; }
+.qa:hover { background: var(--sky-2); }
+.qa + .qa { border-left: 1px solid var(--line); }
+.qa i { width: 54px; height: 54px; flex: none; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 21px; background: var(--sky); color: var(--blue); }
+.qa.r i { background: #fdecee; color: var(--red); } .qa.g i { background: #e6f7ee; color: var(--green); } .qa.p i { background: #f1eafe; color: #6d28d9; }
+.qa b { display: block; font-family: Poppins, sans-serif; font-size: 1.02rem; } .qa span { font-size: .84rem; color: var(--muted); }
+@media (max-width: 1050px) { .qa + .qa { border-left: 0; } .qa:nth-child(even) { border-left: 1px solid var(--line); } .qa:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 640px) { .quick .grid { grid-template-columns: 1fr 1fr; padding: 6px; } .qa { flex-direction: column; text-align: center; gap: 8px; padding: 14px 8px; } .qa span { display: none; } .qa i { width: 46px; height: 46px; font-size: 18px; } .qa b { font-size: .9rem; } }
+
+/* ---------- Stats ---------- */
+.stats { background: linear-gradient(135deg, var(--navy), #0e3f8f); color: #fff; padding: 64px 0; overflow: hidden; }
+.stats .grid { gap: 18px; }
+.st { text-align: center; padding: 10px; }
+.st i { font-size: 26px; color: #8cc4ff; margin-bottom: 10px; display: block; }
+.st b { display: block; font-family: Poppins, sans-serif; font-size: clamp(2rem, 3.8vw, 2.9rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.st span { color: #c9d9f2; font-size: .95rem; }
+
+/* ---------- About ---------- */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+@media (max-width: 960px) { .about { grid-template-columns: 1fr; gap: 34px; } }
+.about .pic { position: relative; border-radius: 26px; min-height: 440px; background: linear-gradient(135deg, var(--sky), #d6e6fb) center/cover no-repeat; box-shadow: var(--shadow); }
+.about .pic .badge { position: absolute; left: -18px; bottom: 28px; background: #fff; border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); display: flex; gap: 12px; align-items: center; max-width: 290px; }
+.about .pic .badge i { width: 48px; height: 48px; border-radius: 14px; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; flex: none; }
+.about .pic .badge b { display: block; color: var(--ink); font-family: Poppins, sans-serif; } .about .pic .badge span { font-size: .82rem; color: var(--muted); }
+.about .pic .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #9bb8de; font-size: 90px; }
+@media (max-width: 640px) { .about .pic { min-height: 300px; } .about .pic .badge { left: 12px; } }
+.about p.lead { font-size: 1.04rem; white-space: pre-line; }
+.pts { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+@media (max-width: 640px) { .pts { grid-template-columns: 1fr; } }
+.pts li { display: flex; gap: 10px; font-weight: 600; color: var(--ink); font-size: .94rem; } .pts li i { color: var(--green); margin-top: 5px; }
+.mv { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+@media (max-width: 640px) { .mv { grid-template-columns: 1fr; } }
+.mv div { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; background: #fff; }
+.mv b { display: flex; gap: 9px; align-items: center; color: var(--ink); font-family: Poppins, sans-serif; } .mv b i { color: var(--blue); }
+.mv p { margin: 6px 0 0; font-size: .9rem; color: var(--muted); }
+
+/* ---------- Departments ---------- */
+.dep { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; transition: .25s; display: flex; flex-direction: column; }
+.dep:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #c8dbf5; }
+.dep .pic { height: 170px; background: var(--sky) center/cover no-repeat; }
+.dep .b { padding: 22px; flex: 1; }
+.dep .ic { width: 56px; height: 56px; border-radius: 16px; background: var(--sky); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; transition: .25s; }
+.dep:hover .ic { background: var(--blue); color: #fff; }
+.dep .pic + .b .ic { margin-top: -50px; background: #fff; box-shadow: 0 8px 20px -10px rgba(10,42,94,.5); position: relative; }
+.dep h3 { margin: 0 0 6px; font-size: 1.08rem; } .dep p { margin: 0; font-size: .9rem; color: var(--muted); }
+
+/* ---------- Doctors ---------- */
+.dfilter { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; margin-bottom: 30px; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: .86rem; cursor: pointer; color: var(--text); font-family: inherit; }
+.chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.dsearch { position: relative; } .dsearch input { border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px 9px 38px; font-family: inherit; font-size: .9rem; width: 220px; }
+.dsearch i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .85rem; }
+.doc { background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: .25s; }
+.doc:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.doc .ph { height: 250px; background: linear-gradient(160deg, #e7f0fc, #cfe0f7) center top/cover no-repeat; position: relative; display: flex; align-items: center; justify-content: center; }
+.doc .ph .ini { width: 110px; height: 110px; border-radius: 50%; background: #fff; color: var(--blue); font-family: Poppins, sans-serif; font-weight: 700; font-size: 2.2rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px -12px rgba(10,42,94,.5); }
+.doc .ph .sp { position: absolute; left: 14px; bottom: 14px; background: rgba(255,255,255,.95); color: var(--blue); border-radius: 999px; padding: 5px 12px; font-size: .78rem; font-weight: 700; box-shadow: 0 6px 16px -8px rgba(10,42,94,.4); }
+.doc .b { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.doc h3 { margin: 0; font-size: 1.08rem; } .doc .ql { font-size: .84rem; color: var(--muted); }
+.doc .ab { font-size: .86rem; color: var(--text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.doc .days { display: flex; gap: 4px; flex-wrap: wrap; }
+.doc .days span { font-size: .72rem; font-weight: 700; border-radius: 6px; padding: 3px 7px; background: #f1f5f9; color: #94a3b8; }
+.doc .days span.on { background: #e6f7ee; color: var(--green); }
+.doc .tm { font-size: .86rem; color: var(--text); } .doc .tm i { color: var(--muted); margin-right: 6px; }
+.doc .btn { margin-top: auto; padding: 11px; font-size: .9rem; }
+.skel { background: linear-gradient(90deg, #f1f5f9, #e2e8f0, #f1f5f9); background-size: 200% 100%; animation: sk 1.2s infinite; border-radius: 22px; height: 420px; }
 @keyframes sk { to { background-position: -200% 0; } }
 
-/* Booking */
-.book { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 22px; align-items: start; }
-@media (max-width: 900px) { .book { grid-template-columns: 1fr; } }
-.panel { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: 0 20px 50px -30px rgba(15,59,122,.35); }
-.panel h3 { margin: 0 0 4px; color: var(--ink); }
-.f { margin-top: 18px; } .f > label { display: block; font-weight: 700; font-size: .86rem; color: var(--ink); margin-bottom: 7px; }
+/* ---------- CTA band ---------- */
+.band { background: linear-gradient(120deg, var(--blue), var(--navy)); color: #fff; border-radius: 28px; padding: 44px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; position: relative; overflow: hidden; }
+.band::after { content: ""; position: absolute; right: -80px; top: -80px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,.07); }
+.band h2 { color: #fff; margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.1rem); } .band p { margin: 0; color: #d6e6fb; }
+.band ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; position: relative; z-index: 1; }
+.band li { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.1); border-radius: 14px; padding: 12px 14px; font-weight: 600; }
+.band li b { width: 32px; height: 32px; border-radius: 10px; background: #fff; color: var(--blue); display: flex; align-items: center; justify-content: center; flex: none; }
+@media (max-width: 860px) { .band { grid-template-columns: 1fr; padding: 30px 22px; } }
+
+/* ---------- Booking ---------- */
+.book { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 24px; align-items: start; }
+@media (max-width: 960px) { .book { grid-template-columns: 1fr; } }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: var(--shadow); }
+.panel h3 { margin: 0 0 4px; }
+.f { margin-top: 18px; } .f > label { display: block; font-weight: 700; font-size: .87rem; color: var(--ink); margin-bottom: 7px; }
 .f > label .ur { font-size: .84rem; color: var(--muted); font-weight: 500; margin-left: 6px; display: inline; }
-.in { width: 100%; border: 1.5px solid #dbe3ee; border-radius: 12px; padding: 12px 14px; font-size: 1rem; font-family: inherit; color: var(--ink); background: #fff; }
-.in:focus { outline: none; border-color: var(--blue-2); box-shadow: 0 0 0 4px rgba(37,99,235,.12); }
+.in { width: 100%; border: 1.5px solid #d7e1ee; border-radius: 12px; padding: 12px 14px; font-size: 1rem; font-family: inherit; color: var(--ink); background: #fff; }
+.in:focus { outline: none; border-color: var(--blue-2); box-shadow: 0 0 0 4px rgba(30,136,229,.13); }
 .dates { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
-.dt { border: 1.5px solid #dbe3ee; background: #fff; border-radius: 12px; padding: 10px; text-align: left; cursor: pointer; font-family: inherit; }
+.dt { border: 1.5px solid #d7e1ee; background: #fff; border-radius: 12px; padding: 10px; text-align: left; cursor: pointer; font-family: inherit; }
 .dt b { display: block; color: var(--ink); font-size: .95rem; } .dt small { color: var(--green); font-weight: 700; font-size: .76rem; }
-.dt.sel { border-color: var(--blue); background: var(--sky); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
-.dt:disabled { cursor: not-allowed; background: #f8fafc; } .dt:disabled b { color: #94a3b8; } .dt:disabled small { color: #94a3b8; font-weight: 500; }
-.note { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.dt.sel { border-color: var(--blue); background: var(--sky); box-shadow: 0 0 0 3px rgba(21,101,192,.15); }
+.dt:disabled { cursor: not-allowed; background: #f8fafc; } .dt:disabled b, .dt:disabled small { color: #94a3b8; font-weight: 500; }
+.note { font-size: .84rem; color: var(--muted); margin-top: 6px; }
 .err { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 12px; padding: 10px 12px; font-size: .9rem; margin-top: 14px; display: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .res { display: none; text-align: center; }
-.res .big { margin: 16px auto 8px; width: 132px; height: 132px; border-radius: 30px; background: linear-gradient(135deg, var(--purple), #8b5cf6); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 18px 40px -12px rgba(109,40,217,.55); }
-.res .big small { font-size: .72rem; font-weight: 700; letter-spacing: .1em; opacity: .85; } .res .big b { font-size: 3.2rem; line-height: 1; }
+.res .big { margin: 16px auto 8px; width: 140px; height: 140px; border-radius: 32px; background: linear-gradient(135deg, #6d28d9, #8b5cf6); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 18px 40px -12px rgba(109,40,217,.55); }
+.res .big small { font-size: .72rem; font-weight: 700; letter-spacing: .1em; opacity: .85; } .res .big b { font-size: 3.3rem; line-height: 1; font-family: Poppins, sans-serif; }
 .res table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .93rem; }
 .res td { padding: 8px 4px; border-bottom: 1px dashed var(--line); text-align: left; } .res td:first-child { color: var(--muted); width: 38%; }
-.ok-badge { display: inline-flex; gap: 8px; align-items: center; color: var(--green); background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 30px; padding: 6px 14px; font-weight: 700; font-size: .88rem; }
-.side { display: grid; gap: 16px; }
-.info { background: linear-gradient(160deg, var(--navy), var(--blue)); color: #dbeafe; border-radius: 22px; padding: 24px; }
+.okb { display: inline-flex; gap: 8px; align-items: center; color: var(--green); background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 30px; padding: 6px 14px; font-weight: 700; font-size: .88rem; }
+.side { display: grid; gap: 18px; }
+.info { background: linear-gradient(160deg, var(--navy), var(--blue)); color: #dbe7f7; border-radius: 24px; padding: 26px; }
 .info h3 { color: #fff; margin: 0 0 12px; } .info ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: .92rem; }
 .my { display: grid; gap: 8px; margin-top: 12px; }
 .my .it { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-.my .it .n { width: 42px; height: 42px; border-radius: 11px; background: #ede9fe; color: var(--purple); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.my .it .n { width: 42px; height: 42px; border-radius: 11px; background: #ede9fe; color: #6d28d9; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .my .it small { display: block; color: var(--muted); }
-.notice { display: none; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 12px; padding: 10px 14px; margin-bottom: 18px; font-size: .92rem; }
+.notice { display: none; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 14px; padding: 12px 16px; margin-bottom: 20px; font-size: .94rem; }
 
-/* About / contact */
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
-@media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
-.about ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
-.about li { display: flex; gap: 10px; } .about li i { color: var(--green); margin-top: 5px; }
-.pan { background: var(--sky-2); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: grid; gap: 14px; }
-.pan .row { display: flex; gap: 14px; align-items: center; } .pan .row i { width: 46px; height: 46px; border-radius: 13px; background: #fff; border: 1px solid var(--line); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 18px; flex: none; }
-.pan .row b { display: block; color: var(--ink); } .pan .row span { font-size: .88rem; color: var(--muted); }
-.contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 22px; }
-@media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
-.map { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); min-height: 320px; background: #e2e8f0; }
-.map iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; }
-footer { background: #0a1f44; color: #94a3b8; padding: 30px 0; font-size: .86rem; }
-footer .wrap { display: flex; gap: 14px; justify-content: space-between; flex-wrap: wrap; } footer a { color: #cbd5e1; }
-.float { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: none; }
-@media (max-width: 900px) { .float { display: inline-flex; } }
-@media print { header.nav, .top, .float, footer, section:not(#book), .side, #bookForm, .sh { display: none !important; } #book { padding: 0; } .panel { box-shadow: none; border: 0; } }
-/* ---- v2: admin se aane wala content ---- */
-.annc { background: #fef3c7; color: #92400e; font-weight: 600; font-size: .9rem; text-align: center; padding: 9px 16px; border-bottom: 1px solid #fde68a; }
-.brand .lg.img { background: #fff center/cover no-repeat; box-shadow: 0 4px 12px rgba(15,23,42,.12); }
-.hcard .ph { margin: -24px -24px 18px; height: 190px; border-radius: 24px 24px 0 0; background: #e2e8f0 center/cover no-repeat; }
-.svc .pic { margin: -22px -22px 16px; height: 150px; border-radius: var(--r) var(--r) 0 0; background: #e2e8f0 center/cover no-repeat; }
-.doc .av.ph { background: #e2e8f0 center/cover no-repeat; width: 84px; height: 84px; border-radius: 20px; }
-.doc .ql { font-size: .8rem; color: var(--muted); }
-.doc .ab { font-size: .84rem; color: var(--text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.news { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
-.news .pic { height: 170px; background: #e2e8f0 center/cover no-repeat; }
-.news .b { padding: 18px; } .news time { font-size: .78rem; color: var(--blue); font-weight: 700; }
-.news h3 { margin: 4px 0 6px; font-size: 1.02rem; color: var(--ink); } .news p { margin: 0; font-size: .9rem; color: var(--muted); white-space: pre-line; }
-.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.gal a { position: relative; display: block; aspect-ratio: 4/3; border-radius: 16px; overflow: hidden; background: #e2e8f0 center/cover no-repeat; }
-.gal a span { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; color: #fff; font-size: .84rem; font-weight: 600; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
-.lb { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
-.lb.on { display: flex; } .lb img { max-width: 100%; max-height: 82vh; border-radius: 12px; } .lb p { color: #e2e8f0; margin: 12px 0 0; }
-.lb button { position: absolute; top: 14px; right: 18px; background: none; border: 0; color: #fff; font-size: 30px; cursor: pointer; }
-.faq { max-width: 820px; margin: 0 auto; display: grid; gap: 10px; }
-.faq details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
-.faq summary { font-weight: 700; color: var(--ink); cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: center; }
-.faq summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; color: var(--blue); } .faq details[open] summary::after { content: "–"; }
-.faq details p { margin: 10px 0 0; color: var(--muted); white-space: pre-line; }
-.panels { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
-.panels span { background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 6px 14px; font-size: .84rem; font-weight: 600; color: var(--navy); }
-.about .photo { border-radius: 22px; min-height: 300px; background: #e2e8f0 center/cover no-repeat; }
-.soc { display: flex; gap: 10px; } .soc a { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; color: #cbd5e1; text-decoration: none; }
-.soc a:hover { background: rgba(255,255,255,.18); color: #fff; }
+/* ---------- Videos, news, gallery, partners, faq ---------- */
+.vid { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16/9; background: #0b1b33 center/cover no-repeat; cursor: pointer; border: 0; padding: 0; width: 100%; }
+.vid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.65)); }
+.vid .pl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 66px; height: 66px; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--red); display: flex; align-items: center; justify-content: center; font-size: 22px; z-index: 1; transition: .2s; }
+.vid:hover .pl { transform: translate(-50%, -50%) scale(1.08); }
+.vid span { position: absolute; left: 16px; right: 16px; bottom: 14px; color: #fff; font-weight: 700; z-index: 1; text-align: left; font-family: Poppins, sans-serif; }
+.news { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: .25s; }
+.news:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+.news .pic { height: 200px; background: linear-gradient(135deg, var(--sky), #d6e6fb) center/cover no-repeat; position: relative; }
+.news .pic time { position: absolute; left: 14px; top: 14px; background: #fff; border-radius: 12px; padding: 6px 10px; text-align: center; line-height: 1.1; box-shadow: 0 6px 16px -8px rgba(10,42,94,.4); }
+.news .pic time b { display: block; font-family: Poppins, sans-serif; font-size: 1.3rem; color: var(--blue); } .news .pic time small { font-size: .7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.news .b { padding: 20px; } .news h3 { margin: 0 0 8px; font-size: 1.06rem; } .news p { margin: 0; font-size: .9rem; color: var(--muted); white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.gal { columns: 4 240px; column-gap: 14px; }
+.gal a { display: block; margin-bottom: 14px; border-radius: 16px; overflow: hidden; position: relative; break-inside: avoid; }
+.gal a img { width: 100%; transition: .4s; } .gal a:hover img { transform: scale(1.05); }
+.gal a span { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; color: #fff; font-size: .86rem; font-weight: 600; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+.partners { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.partners a, .partners div { height: 84px; min-width: 170px; padding: 14px 22px; background: #fff; border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 700; font-family: Poppins, sans-serif; filter: grayscale(.2); transition: .2s; }
+.partners a:hover { box-shadow: var(--shadow); filter: none; }
+.partners img { max-height: 54px; max-width: 150px; object-fit: contain; }
+.faq { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; }
+.faq details[open] { border-color: #bcd4f3; box-shadow: 0 10px 30px -20px rgba(10,42,94,.4); }
+.faq summary { font-weight: 700; color: var(--ink); cursor: pointer; list-style: none; display: flex; gap: 12px; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "\f067"; font-family: "Font Awesome 6 Free"; font-weight: 900; margin-left: auto; width: 30px; height: 30px; border-radius: 50%; background: var(--sky); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: .8rem; flex: none; }
+.faq details[open] summary::after { content: "\f068"; }
+.faq details p { margin: 12px 0 0; color: var(--muted); white-space: pre-line; }
+
+/* ---------- Contact + footer ---------- */
+.contact { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+@media (max-width: 960px) { .contact { grid-template-columns: 1fr; } }
+.cinfo { display: grid; gap: 12px; }
+.cinfo .row { display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.cinfo .row i { width: 50px; height: 50px; border-radius: 14px; background: var(--sky); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 19px; flex: none; }
+.cinfo .row.r i { background: #fdecee; color: var(--red); } .cinfo .row.g i { background: #e6f7ee; color: var(--green); }
+.cinfo .row b { display: block; color: var(--ink); font-family: Poppins, sans-serif; } .cinfo .row span { font-size: .9rem; color: var(--muted); white-space: pre-line; }
+.cinfo .row a { color: inherit; text-decoration: none; }
+.map { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); min-height: 380px; background: #e2e8f0; }
+.map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+footer { background: #071d42; color: #9fb2cf; padding: 64px 0 0; font-size: .92rem; }
+footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 34px; }
+@media (max-width: 960px) { footer .cols { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { footer .cols { grid-template-columns: 1fr; } }
+footer h4 { color: #fff; font-size: 1.02rem; margin: 0 0 16px; }
+footer a { color: #c9d6ea; text-decoration: none; } footer a:hover { color: #fff; }
+footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; } footer ul i { color: #5c9cf0; width: 18px; }
+footer .brand b { color: #fff; } footer .brand small { color: #9fb2cf; }
+footer .soc { display: flex; gap: 8px; margin-top: 18px; }
+footer .soc a { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; }
+footer .soc a:hover { background: var(--blue); }
+footer .bot { border-top: 1px solid rgba(255,255,255,.08); margin-top: 48px; padding: 18px 0; display: flex; gap: 14px; justify-content: space-between; flex-wrap: wrap; font-size: .85rem; }
+.float { position: fixed; right: 18px; bottom: 18px; z-index: 70; display: flex; flex-direction: column; gap: 10px; }
+.float a, .float button { width: 54px; height: 54px; border-radius: 50%; border: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; box-shadow: 0 12px 26px -10px rgba(0,0,0,.45); cursor: pointer; text-decoration: none; }
+.float .wa { background: #25d366; } .float .up { background: var(--navy); font-size: 17px; opacity: 0; pointer-events: none; transition: .2s; } .float .up.on { opacity: 1; pointer-events: auto; }
+.lb { position: fixed; inset: 0; background: rgba(4,12,26,.9); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; }
+.lb.on { display: flex; } .lb img { max-width: 100%; max-height: 80vh; border-radius: 14px; } .lb p { color: #e2e8f0; margin: 12px 0 0; }
+.lb .x { position: absolute; top: 14px; right: 20px; background: none; border: 0; color: #fff; font-size: 34px; cursor: pointer; }
+.lb .frame { width: min(960px, 100%); aspect-ratio: 16/9; } .lb iframe { width: 100%; height: 100%; border: 0; border-radius: 14px; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; } .reveal.vis { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .slide.on .sin > * { animation: none; } }
+@media print { header.nav, .topbar, .annc, .float, footer, section:not(#book), .hero, .quick, .stats, .side, #bookForm, .sh { display: none !important; } #book { padding: 0; } .panel { box-shadow: none; border: 0; } }
 </style>
 </head>
 <body>
 
-<div class="annc" id="annc" style="display:none"></div>
-<div class="top"><div class="wrap">
-    <span><i class="fas fa-location-dot"></i><span data-s="address">Near Malkani Petrol Pump, Chachro Road, Umerkot</span></span>
+<div class="annc hide" id="annc"></div>
+<div class="topbar"><div class="wrap">
     <span><i class="fas fa-phone"></i><a data-tel href="tel:03481102905" data-s="phone">0348-1102905</a></span>
-    <span id="topHours" style="display:none"><i class="fas fa-clock"></i><span data-s="opd_hours"></span></span>
-    <span class="em"><i class="fas fa-truck-medical" style="color:#fecaca"></i><span data-s="emergency_text">Emergency? Come straight to Casualty</span></span>
+    <span class="hide-sm" id="tbMail" style="display:none"><i class="fas fa-envelope"></i><a id="tbMailA" href="#"></a></span>
+    <span class="hide-sm" id="tbHours" style="display:none"><i class="fas fa-clock"></i><span data-s="opd_hours"></span></span>
+    <span class="hide-sm"><i class="fas fa-location-dot"></i><span data-s="city">Umerkot, Sindh</span></span>
+    <div class="r"><span class="soc" id="tbSoc"></span><a class="em" data-tel href="tel:03481102905"><i class="fas fa-truck-medical"></i>Emergency</a></div>
 </div></div>
 
-<header class="nav"><div class="wrap">
-    <a class="brand" href="#home"><span class="lg" id="logo"><i class="fas fa-plus"></i></span><span><b data-s="name">Al-Abbas Medical Centre</b><small data-s="city">Umerkot, Sindh</small></span></a>
-    <nav class="links" id="links">
-        <a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#book">Book Token</a><a href="#news" id="navNews" style="display:none">News</a><a href="#about">About</a><a href="#contact">Contact</a>
+<header class="nav" id="hdr"><div class="wrap">
+    <a class="brand" href="#home"><span class="lg" id="logo"><i class="fas fa-plus"></i></span><span style="min-width:0"><b data-s="name">Al-Abbas Medical Centre</b><small data-s="city">Umerkot, Sindh</small></span></a>
+    <nav class="menu" id="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Departments</a>
+        <a href="#doctors">Doctors</a>
+        <div class="dd"><button type="button">Patients <i class="fas fa-chevron-down" style="font-size:.7rem"></i></button>
+            <div class="pop">
+                <a href="#book"><i class="fas fa-ticket"></i> Book OPD token</a>
+                <a href="#mytoken"><i class="fas fa-magnifying-glass"></i> Find my token</a>
+                <a href="#faq" id="mFaq" class="hide"><i class="fas fa-circle-question"></i> Questions (FAQ)</a>
+                <a href="#partners" id="mPartners" class="hide"><i class="fas fa-handshake"></i> Panels &amp; insurance</a>
+            </div></div>
+        <div class="dd" id="mMedia"><button type="button">Media <i class="fas fa-chevron-down" style="font-size:.7rem"></i></button>
+            <div class="pop">
+                <a href="#news" id="mNews" class="hide"><i class="fas fa-newspaper"></i> News &amp; notices</a>
+                <a href="#videos" id="mVideos" class="hide"><i class="fab fa-youtube"></i> Videos</a>
+                <a href="#gallery" id="mGallery" class="hide"><i class="fas fa-images"></i> Gallery</a>
+            </div></div>
+        <a href="#contact">Contact</a>
+        <a href="#book" class="btn pri navbtn" style="display:none" id="navBook"><i class="fas fa-ticket"></i> Book OPD Token</a>
     </nav>
-    <a href="#book" class="btn pri"><i class="fas fa-ticket"></i> Book OPD Token</a>
-    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+    <a href="#book" class="btn pri"><i class="fas fa-ticket"></i> Book Token</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
 </div></header>
+<div class="scrim" id="scrim"></div>
 
-<section class="hero" id="home"><div class="wrap">
-    <div>
-        <span class="tag"><i class="fas fa-circle-check"></i> <span data-s="hero_badge">Book your OPD token from home</span></span>
-        <h1><span data-s="hero_title" style="color:inherit">Care you can trust,</span><br><span data-s="hero_highlight">close to home.</span></h1>
-        <p class="lead" data-s="hero_text">Specialist OPD, laboratory, X-ray, ultrasound, operation theatre, labour room and indoor admission — all under one roof in Umerkot.</p>
-        <p class="ur" data-s="hero_urdu">گھر بیٹھے اپنا او پی ڈی ٹوکن بک کریں اور اپنی باری پر آئیں</p>
-        <div class="cta">
-            <a href="#book" class="btn pri"><i class="fas fa-ticket"></i> Book OPD Token</a>
-            <a data-tel href="tel:03481102905" class="btn ghost"><i class="fas fa-phone"></i> Call <span data-s="phone">0348-1102905</span></a>
-        </div>
-        <div class="facts">
-            <div><b>OPD</b><span>Specialist doctors</span></div>
-            <div><b>Lab · X-ray · U/S</b><span>Tests under one roof</span></div>
-            <div><b>Panel</b><span id="factPanel">State Life &amp; other panels</span></div>
-        </div>
-    </div>
-    <div class="hcard">
-        <div class="ph" id="heroImg" style="display:none"></div>
-        <h3>How online token works</h3>
-        <span class="note">آن لائن ٹوکن کیسے لیں</span>
-        <ol class="steps">
-            <li><b>1</b><span>Choose your doctor and the day.</span></li>
-            <li><b>2</b><span>Enter patient name and mobile number.</span></li>
-            <li><b>3</b><span>You get your token number at once. Take a screenshot.</span></li>
-            <li><b>4</b><span>Come to the reception before your turn and tell your token number.</span></li>
-        </ol>
-        <div class="ticket"><div class="no">15</div><div><b style="color:var(--ink)">Your token number</b><small>Show it at the reception · fee is paid at the hospital</small></div></div>
-    </div>
-</div></section>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home" style="padding:0">
+    <div id="slides"></div>
+    <div class="hnav" id="hnav"><div class="dots" id="dots"></div><button class="ar" id="prev" aria-label="Previous"><i class="fas fa-arrow-left"></i></button><button class="ar" id="next" aria-label="Next"><i class="fas fa-arrow-right"></i></button></div>
+</section>
 
-<section id="services"><div class="wrap">
-    <div class="sh"><span class="k">Our services</span><h2>Everything you need, in one place</h2><p>From the first check-up to tests, surgery and admission.</p></div>
-    <div class="grid g4" id="svcGrid">
-        <div class="svc"><i class="fas fa-user-doctor"></i><h3>Specialist OPD</h3><p>Consultants in different specialities on fixed days. Book your token online.</p></div>
-        <div class="svc"><i class="fas fa-flask-vial"></i><h3>Laboratory</h3><p>Blood, urine and other routine and special tests with printed reports.</p></div>
-        <div class="svc"><i class="fas fa-x-ray"></i><h3>X-Ray</h3><p>X-ray for chest, bones and other examinations.</p></div>
-        <div class="svc"><i class="fas fa-wave-square"></i><h3>Ultrasound</h3><p>Abdomen, pregnancy and other ultrasound scans.</p></div>
-        <div class="svc"><i class="fas fa-bed-pulse"></i><h3>Indoor admission</h3><p>General ward, semi-private and private rooms for admitted patients.</p></div>
-        <div class="svc"><i class="fas fa-syringe"></i><h3>Operation theatre</h3><p>General surgery, gynaecology, urology and other procedures.</p></div>
-        <div class="svc"><i class="fas fa-baby"></i><h3>Labour room</h3><p>Normal delivery and C-section with mother and baby care.</p></div>
-        <div class="svc"><i class="fas fa-truck-medical"></i><h3>Casualty</h3><p>Emergency first care for accidents and sudden illness.</p></div>
+<div class="quick"><div class="wrap"><div class="grid g4">
+    <a class="qa" href="#book"><i class="fas fa-ticket"></i><div><b>Book OPD token</b><span>Get your number from home</span></div></a>
+    <a class="qa p" href="#doctors"><i class="fas fa-user-doctor"></i><div><b>Find a doctor</b><span>Days &amp; timings</span></div></a>
+    <a class="qa r" data-tel href="tel:03481102905"><i class="fas fa-truck-medical"></i><div><b>Emergency</b><span data-s="phone">0348-1102905</span></div></a>
+    <a class="qa g" id="qaDir" href="https://www.google.com/maps/search/?api=1&query=Al-Abbas+Medical+Centre+Chachro+Road+Umerkot" target="_blank" rel="noopener"><i class="fas fa-location-dot"></i><div><b>Get directions</b><span>Open in Google Maps</span></div></a>
+</div></div></div>
+
+<!-- ================= STATS ================= -->
+<section class="stats hide" id="stats" style="margin-top:70px"><div class="wrap"><div class="grid g4" id="statGrid"></div></div></section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about"><div class="wrap about">
+    <div class="pic reveal" id="aboutPic"><div class="ph"><i class="fas fa-hospital"></i></div>
+        <div class="badge"><i class="fas fa-shield-heart"></i><div><b>Under one roof</b><span>OPD, lab, X-ray, ultrasound, OT &amp; admission</span></div></div></div>
+    <div class="reveal">
+        <div class="sh left" style="margin-bottom:18px"><span class="k" data-s="tagline">Caring for Umerkot</span><h2 data-s="about_title">Al-Abbas Medical Centre, Umerkot</h2></div>
+        <p class="lead" data-s="about_text">We are a community hospital in Umerkot serving patients from the city and nearby villages.</p>
+        <ul class="pts" id="aboutPts"></ul>
+        <div class="mv"><div><b><i class="fas fa-bullseye"></i> Our mission</b><p data-s="mission"></p></div><div><b><i class="fas fa-eye"></i> Our vision</b><p data-s="vision"></p></div></div>
+        <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a href="#book" class="btn pri"><i class="fas fa-ticket"></i> Book OPD token</a><a href="#contact" class="btn ghost"><i class="fas fa-phone"></i> Contact us</a></div>
     </div>
 </div></section>
 
-<section class="alt" id="doctors"><div class="wrap">
-    <div class="sh"><span class="k">Our doctors</span><h2>Meet our consultants</h2><p>Days and timings are updated by the hospital. Tap "Book token" to reserve your number.</p></div>
-    <div class="grid g3" id="docGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+<!-- ================= DEPARTMENTS ================= -->
+<section class="alt" id="services"><div class="wrap">
+    <div class="sh"><span class="k">Departments &amp; services</span><h2>Complete care, under one roof</h2><p>From the first check-up to tests, surgery and admission.</p></div>
+    <div class="grid g4" id="svcGrid"></div>
 </div></section>
 
-<section id="book"><div class="wrap">
+<!-- ================= DOCTORS ================= -->
+<section id="doctors"><div class="wrap">
+    <div class="sh"><span class="k">Our doctors</span><h2>Meet our consultants</h2><p>Choose a speciality to find the right doctor. Tap "Book token" to reserve your number.</p></div>
+    <div class="dfilter" id="dfilter"></div>
+    <div class="grid g4" id="docGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+</div></section>
+
+<!-- ================= CTA ================= -->
+<section style="padding:0 0 84px"><div class="wrap"><div class="band reveal">
+    <div><h2>Skip the long line — book your OPD token online</h2><p>Choose your doctor and day, and get your token number at once. Fee is paid at the hospital.</p>
+        <p class="ur" style="text-align:left;color:#cfe3ff;margin-top:6px">گھر بیٹھے اپنا او پی ڈی ٹوکن بک کریں</p>
+        <a href="#book" class="btn wht" style="margin-top:18px"><i class="fas fa-ticket"></i> Book now</a></div>
+    <ol><li><b>1</b>Choose doctor &amp; day</li><li><b>2</b>Enter name &amp; mobile</li><li><b>3</b>Get token number — come before your turn</li></ol>
+</div></div></section>
+
+<!-- ================= BOOKING ================= -->
+<section class="alt" id="book"><div class="wrap">
     <div class="sh"><span class="k">Online OPD token</span><h2>Book your token</h2><p class="ur" style="text-align:center;direction:rtl">اپنا ٹوکن بک کریں — فیس ہسپتال میں ادا کریں</p></div>
     <div class="notice" id="notice"></div>
     <div class="book">
@@ -252,20 +386,16 @@ footer .wrap { display: flex; gap: 14px; justify-content: space-between; flex-wr
             <form id="bookForm" autocomplete="off" novalidate>
                 <h3>Patient &amp; doctor</h3>
                 <div class="note">Fee is paid at the hospital. One form = one token.</div>
-                <div class="f"><label>Doctor <span class="ur">ڈاکٹر</span></label>
-                    <select class="in" id="fDoc" required><option value="">Loading doctors…</option></select></div>
-                <div class="f"><label>Day <span class="ur">دن</span></label>
-                    <div class="dates" id="fDates"><div class="note">Choose a doctor first.</div></div></div>
-                <div class="f"><label>Patient name <span class="ur">مریض کا نام</span></label>
-                    <input class="in" id="fName" maxlength="60" placeholder="Full name" required></div>
-                <div class="f"><label>Mobile number <span class="ur">موبائل نمبر</span></label>
-                    <input class="in" id="fMob" inputmode="tel" maxlength="13" placeholder="03XX-XXXXXXX" required></div>
+                <div class="f"><label>Doctor <span class="ur">ڈاکٹر</span></label><select class="in" id="fDoc" required><option value="">Loading doctors…</option></select></div>
+                <div class="f"><label>Day <span class="ur">دن</span></label><div class="dates" id="fDates"><div class="note">Choose a doctor first.</div></div></div>
+                <div class="f"><label>Patient name <span class="ur">مریض کا نام</span></label><input class="in" id="fName" maxlength="60" placeholder="Full name" required></div>
+                <div class="f"><label>Mobile number <span class="ur">موبائل نمبر</span></label><input class="in" id="fMob" inputmode="tel" maxlength="13" placeholder="03XX-XXXXXXX" required></div>
                 <div class="hp"><label>Website <input id="fWeb" tabindex="-1" autocomplete="off"></label></div>
                 <div class="err" id="fErr"></div>
-                <div class="f"><button class="btn pri" id="fBtn" style="width:100%;justify-content:center;padding:14px"><i class="fas fa-ticket"></i> Get my token</button></div>
+                <div class="f"><button class="btn pri" id="fBtn" style="width:100%;padding:15px;border-radius:14px"><i class="fas fa-ticket"></i> Get my token</button></div>
             </form>
             <div class="res" id="res">
-                <span class="ok-badge"><i class="fas fa-circle-check"></i> Token booked</span>
+                <span class="okb"><i class="fas fa-circle-check"></i> Token booked</span>
                 <div class="big"><small>TOKEN</small><b id="rNo">0</b></div>
                 <div class="ur" style="text-align:center;color:var(--navy)">آپ کا ٹوکن نمبر — اسکرین شاٹ لے لیں</div>
                 <table>
@@ -283,57 +413,39 @@ footer .wrap { display: flex; gap: 14px; justify-content: space-between; flex-wr
             </div>
         </div>
         <div class="side">
-            <div class="info">
-                <h3><i class="fas fa-circle-info"></i> Please note</h3>
-                <ul>
-                    <li>Online tokens are kept for you. Please come before your turn.</li>
-                    <li>If you are late, please tell the reception your token number.</li>
-                    <li>Bring your old reports and prescriptions.</li>
-                    <li>For emergency, do not wait — come straight to Casualty.</li>
-                </ul>
-            </div>
-            <div class="panel">
-                <h3>Already booked?</h3>
-                <div class="note">Find your token with your mobile number.</div>
-                <div style="display:flex;gap:8px;margin-top:12px"><input class="in" id="qMob" inputmode="tel" placeholder="03XX-XXXXXXX"><button class="btn pri" id="qBtn" style="padding:0 16px"><i class="fas fa-magnifying-glass"></i></button></div>
-                <div class="my" id="qRes"></div>
-            </div>
+            <div class="info"><h3><i class="fas fa-circle-info"></i> Please note</h3><ul>
+                <li>Online tokens are kept for you. Please come before your turn.</li>
+                <li>If you are late, please tell the reception your token number.</li>
+                <li>Bring your old reports and prescriptions.</li>
+                <li>For emergency, do not wait — come straight to Casualty.</li></ul></div>
+            <div class="panel" id="mytoken"><h3>Already booked?</h3><div class="note">Find your token with your mobile number.</div>
+                <div style="display:flex;gap:8px;margin-top:12px"><input class="in" id="qMob" inputmode="tel" placeholder="03XX-XXXXXXX"><button class="btn pri" id="qBtn" style="padding:0 18px;border-radius:12px" aria-label="Search"><i class="fas fa-magnifying-glass"></i></button></div>
+                <div class="my" id="qRes"></div></div>
         </div>
     </div>
 </div></section>
 
-<section class="alt" id="news" style="display:none"><div class="wrap">
+<section class="hide" id="videos"><div class="wrap">
+    <div class="sh"><span class="k">Videos</span><h2>See our hospital</h2></div>
+    <div class="grid g3" id="vidGrid"></div>
+</div></section>
+
+<section class="alt hide" id="news"><div class="wrap">
     <div class="sh"><span class="k">News &amp; notices</span><h2>Latest from the hospital</h2></div>
     <div class="grid g3" id="newsGrid"></div>
 </div></section>
 
-<section id="gallery" style="display:none"><div class="wrap">
+<section class="hide" id="gallery"><div class="wrap">
     <div class="sh"><span class="k">Gallery</span><h2>Inside our hospital</h2></div>
     <div class="gal" id="galGrid"></div>
 </div></section>
 
-<section class="alt" id="about"><div class="wrap about">
-    <div>
-        <div class="sh" style="text-align:left;margin:0"><span class="k">About us</span><h2 data-s="about_title">Al-Abbas Medical Centre, Umerkot</h2></div>
-        <p data-s="about_text" style="white-space:pre-line">We are a community hospital in Umerkot serving patients from the city and nearby villages. Our team of consultants, nurses and technicians work together so that a patient can see the doctor, get tests done and be treated in one place.</p>
-        <ul id="aboutPts">
-            <li><i class="fas fa-circle-check"></i> Specialist OPD with fixed days for each doctor</li>
-            <li><i class="fas fa-circle-check"></i> In-house lab, X-ray and ultrasound</li>
-            <li><i class="fas fa-circle-check"></i> Operation theatre and labour room</li>
-            <li><i class="fas fa-circle-check"></i> Panel patients welcome (State Life and others)</li>
-        </ul>
-        <div class="panels" id="panels"></div>
-    </div>
-    <div id="aboutRight">
-        <div class="pan">
-            <div class="row"><i class="fas fa-ticket"></i><div><b>Book OPD token online</b><span>No need to wait in a long line.</span></div></div>
-            <div class="row"><i class="fas fa-file-medical"></i><div><b>Printed lab reports</b><span>Clear reports with normal ranges.</span></div></div>
-            <div class="row"><i class="fas fa-building-shield"></i><div><b>Panel &amp; health card</b><span>Ask the reception about your panel.</span></div></div>
-        </div>
-    </div>
+<section class="alt hide" id="partners" style="padding:64px 0"><div class="wrap">
+    <div class="sh" style="margin-bottom:28px"><span class="k">Panels &amp; insurance</span><h2>Panels we work with</h2><p>Ask the reception about your panel or health card.</p></div>
+    <div class="partners" id="partGrid"></div>
 </div></section>
 
-<section id="faq" style="display:none"><div class="wrap">
+<section class="hide" id="faq"><div class="wrap">
     <div class="sh"><span class="k">Questions</span><h2>Frequently asked questions</h2></div>
     <div class="faq" id="faqList"></div>
 </div></section>
@@ -341,142 +453,282 @@ footer .wrap { display: flex; gap: 14px; justify-content: space-between; flex-wr
 <section class="alt" id="contact"><div class="wrap">
     <div class="sh"><span class="k">Contact</span><h2>Visit or call us</h2></div>
     <div class="contact">
-        <div class="pan" style="background:#fff">
-            <div class="row"><i class="fas fa-location-dot"></i><div><b>Address</b><span data-s="address" style="white-space:pre-line">Near Malkani Petrol Pump, Chachro Road, Umerkot, Sindh</span></div></div>
+        <div class="cinfo">
+            <div class="row"><i class="fas fa-location-dot"></i><div><b>Address</b><span data-s="address">Near Malkani Petrol Pump, Chachro Road, Umerkot, Sindh</span></div></div>
             <div class="row"><i class="fas fa-phone"></i><div><b>Phone</b><span><a data-tel href="tel:03481102905" data-s="phone">0348-1102905</a></span></div></div>
-            <div class="row" id="cWa"><i class="fab fa-whatsapp"></i><div><b>WhatsApp</b><span><a id="waLink" href="https://wa.me/923481102905" target="_blank" rel="noopener">Message us on WhatsApp</a></span></div></div>
-            <div class="row" id="cMail" style="display:none"><i class="fas fa-envelope"></i><div><b>Email</b><span><a id="mailLink" href="#"></a></span></div></div>
-            <div class="row" id="cHours" style="display:none"><i class="fas fa-clock"></i><div><b>OPD hours</b><span data-s="opd_hours"></span></div></div>
-            <div class="row"><i class="fas fa-truck-medical"></i><div><b>Emergency</b><span>Come straight to Casualty.</span></div></div>
-            <a class="btn pri" id="dirLink" href="https://www.google.com/maps/search/?api=1&query=Al-Abbas+Medical+Centre+Chachro+Road+Umerkot" target="_blank" rel="noopener" style="justify-content:center"><i class="fas fa-diamond-turn-right"></i> Get directions</a>
+            <div class="row g" id="cWa"><i class="fab fa-whatsapp"></i><div><b>WhatsApp</b><span><a class="waL" href="https://wa.me/923481102905" target="_blank" rel="noopener">Message us on WhatsApp</a></span></div></div>
+            <div class="row hide" id="cMail"><i class="fas fa-envelope"></i><div><b>Email</b><span><a id="mailLink" href="#"></a></span></div></div>
+            <div class="row hide" id="cHours"><i class="fas fa-clock"></i><div><b>OPD hours</b><span data-s="opd_hours"></span></div></div>
+            <div class="row r"><i class="fas fa-truck-medical"></i><div><b>Emergency</b><span data-s="emergency_text">Come straight to Casualty.</span></div></div>
+            <a class="btn pri dirL" href="https://www.google.com/maps/search/?api=1&query=Al-Abbas+Medical+Centre+Chachro+Road+Umerkot" target="_blank" rel="noopener"><i class="fas fa-diamond-turn-right"></i> Get directions</a>
         </div>
         <div class="map"><iframe id="mapFrame" loading="lazy" title="Map" src="https://www.google.com/maps?q=Al-Abbas+Medical+Centre+Chachro+Road+Umerkot&output=embed"></iframe></div>
     </div>
 </div></section>
 
 <footer><div class="wrap">
-    <div>
-        <div>© <span id="yr"></span> <span data-s="name">Al-Abbas Medical Centre</span>, <span data-s="city">Umerkot</span></div>
-        <div id="ftText" style="margin-top:6px;display:none;white-space:pre-line"></div>
+    <div class="cols">
+        <div>
+            <a class="brand" href="#home"><span class="lg" id="logo2"><i class="fas fa-plus"></i></span><span><b data-s="name">Al-Abbas Medical Centre</b><small data-s="city">Umerkot, Sindh</small></span></a>
+            <p style="margin:16px 0 0" id="ftAbout">Specialist OPD, laboratory, X-ray, ultrasound, operation theatre, labour room and indoor admission — all under one roof.</p>
+            <div class="soc" id="ftSoc"></div>
+        </div>
+        <div><h4>Quick links</h4><ul>
+            <li><a href="#book"><i class="fas fa-angle-right"></i> Book OPD token</a></li>
+            <li><a href="#mytoken"><i class="fas fa-angle-right"></i> Find my token</a></li>
+            <li><a href="#doctors"><i class="fas fa-angle-right"></i> Our doctors</a></li>
+            <li><a href="#about"><i class="fas fa-angle-right"></i> About us</a></li>
+            <li><a href="#contact"><i class="fas fa-angle-right"></i> Contact</a></li></ul></div>
+        <div><h4>Departments</h4><ul id="ftSvc"></ul></div>
+        <div><h4>Contact</h4><ul>
+            <li><i class="fas fa-location-dot"></i> <span data-s="address">Near Malkani Petrol Pump, Chachro Road, Umerkot, Sindh</span></li>
+            <li><i class="fas fa-phone"></i> <a data-tel href="tel:03481102905" data-s="phone">0348-1102905</a></li>
+            <li id="ftHours" class="hide"><i class="fas fa-clock"></i> <span data-s="opd_hours"></span></li>
+            <li><i class="fas fa-truck-medical"></i> <span data-s="emergency_text">Emergency? Come straight to Casualty</span></li></ul></div>
     </div>
-    <div class="soc" id="soc"></div>
-    <span><a href="#book">Book OPD token</a> · <a data-tel href="tel:03481102905" data-s="phone">0348-1102905</a></span>
+    <div class="bot"><span>© <span id="yr"></span> <span data-s="name">Al-Abbas Medical Centre</span>, <span data-s="city">Umerkot</span>. <span id="ftText"></span></span><a href="#book">Book OPD token →</a></div>
 </div></footer>
 
-<a href="#book" class="btn pri float"><i class="fas fa-ticket"></i> Book token</a>
-<div class="lb" id="lb"><button onclick="this.parentNode.classList.remove('on')">&times;</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
+<div class="float"><button class="up" id="toTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button><a class="wa waL" href="https://wa.me/923481102905" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a></div>
+<div class="lb" id="lb"><button class="x" id="lbX" aria-label="Close">&times;</button><div id="lbBody"></div><p id="lbCap"></p></div>
 
 <script>
 /* ===================================================================
    ONLY CHANGE THIS: Google Apps Script Web app URL (ends with /exec)
    =================================================================== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwivQMd3hF7wTzAYKLAmCnnTKrbAzyecukgDpmVpPqLaVR6z0_1zp26i8Flx2uivssLsg/exec';
-const API = String(API_URL).trim().replace(/\/+$/, '');   // aage peeche space / aakhir ka / ho to bhi chale
+const API = String(API_URL).trim().replace(/\/+$/, '');
 const API_OK = /^https:\/\/script\.google\.com\/.+\/exec\/?$/.test(API);
 
 (function () {
     const $ = id => document.getElementById(id);
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const ready = API_OK;
-    $('yr').textContent = new Date().getFullYear();
-    let doctors = [], pickDate = '', busy = false;
-
-    const get = q => fetch(API + '?' + new URLSearchParams(q)).then(r => r.json());
-    // text/plain = "simple request" — Google Script ke sath CORS ka masla nahi
-    const post = d => fetch(API, { method: 'POST', body: JSON.stringify(d) }).then(r => r.json());
-    const fmtDate = ymd => { const d = new Date(ymd + 'T00:00:00'); return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }); };
-    const shortDate = (ymd, i) => i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : new Date(ymd + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-    const normMob = m => { let d = String(m || '').replace(/\D+/g, ''); if (d.indexOf('0092') === 0) d = d.slice(4); if (d.length === 12 && d.indexOf('92') === 0) d = '0' + d.slice(2); if (d.length === 10 && d[0] === '3') d = '0' + d; return d; };
-    const initials = n => String(n).replace(/^(dr\.?|prof\.?)\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('');
-    function showErr(m) { const e = $('fErr'); e.textContent = m || ''; e.style.display = m ? 'block' : 'none'; }
-
-    /* ---------- Doctors (admin profiles + online token doctors) ---------- */
-    let profiles = [], booking = [];
-    const docPhone = () => SITE.phone || '0348-1102905';
-    function drawDoctors() {
-        const g = $('docGrid');
-        const linked = {};
-        profiles.forEach(p => { if (p.booking_id) linked[p.booking_id] = p; });
-        const bk = id => booking.find(d => d.id === id);
-        // admin wale doctors pehle, phir online token wale jin ka profile nahi bana
-        const cards = profiles.map(p => ({ name: p.name, specialty: p.specialty, qualification: p.qualification, about: p.about, photo: p.photo,
-            days: p.days || (bk(p.booking_id) || {}).days || '', timing: p.timing || (bk(p.booking_id) || {}).timing || '', bookId: bk(p.booking_id) ? p.booking_id : '' }))
-            .concat(booking.filter(d => !linked[d.id]).map(d => ({ name: d.name, specialty: d.specialty, days: d.days, timing: d.timing, bookId: d.id })));
-        if (!cards.length) { g.innerHTML = '<div class="note" style="grid-column:1/-1;text-align:center">Doctor list will appear here soon. Please call <a href="tel:' + esc(docPhone()) + '">' + esc(docPhone()) + '</a>.</div>'; }
-        else g.innerHTML = cards.map(d =>
-            '<div class="doc">' + (d.photo ? '<div class="av ph" style="background-image:url(\'' + esc(d.photo) + '\')"></div>' : '<div class="av">' + esc(initials(d.name)) + '</div>') +
-            '<div><h3>' + esc(d.name) + '</h3>' + (d.specialty ? '<div class="sp">' + esc(d.specialty) + '</div>' : '') + (d.qualification ? '<div class="ql">' + esc(d.qualification) + '</div>' : '') + '</div>' +
-            (d.about ? '<div class="ab">' + esc(d.about) + '</div>' : '') +
-            '<div class="meta"><span><i class="fas fa-calendar-days"></i>' + esc(d.days ? d.days.split(',').join(', ') : 'Please ask the reception') + '</span>' +
-            (d.timing ? '<span><i class="fas fa-clock"></i>' + esc(d.timing) + '</span>' : '') + '</div>' +
-            (d.bookId ? '<button class="btn pri" data-doc="' + esc(d.bookId) + '"><i class="fas fa-ticket"></i> Book token</button>'
-                      : '<a class="btn ghost" href="tel:' + esc(docPhone()) + '" style="justify-content:center"><i class="fas fa-phone"></i> Call for appointment</a>') + '</div>').join('');
-        const label = d => { const p = linked[d.id]; return (p ? p.name : d.name) + ((p && p.specialty) || d.specialty ? ' — ' + ((p && p.specialty) || d.specialty) : ''); };
-        $('fDoc').innerHTML = booking.length ? '<option value="">— Choose doctor —</option>' + booking.map(d => '<option value="' + esc(d.id) + '">' + esc(label(d)) + '</option>').join('')
-            : '<option value="">No doctor is taking online tokens right now</option>';
-    }
-    $('docGrid').addEventListener('click', e => {
-        const b = e.target.closest('[data-doc]'); if (!b) return;
-        $('fDoc').value = b.dataset.doc; loadDates();
-        $('book').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    /* ---------- Website content (admin panel se) ---------- */
-    let SITE = {};
     const lines = t => String(t || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-    function renderSite(r) {
-        const s = SITE = r.site || {};
+    const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    $('yr').textContent = new Date().getFullYear();
+
+    /* ---------- Default content (jab tak admin wala data na aaye) ---------- */
+    const DEF = {
+        site: {
+            name: 'Al-Abbas Medical Centre', city: 'Umerkot, Sindh', hero_badge: 'Book your OPD token from home', hero_title: 'Care you can trust,', hero_highlight: 'close to home.',
+            hero_text: 'Specialist OPD, laboratory, X-ray, ultrasound, operation theatre, labour room and indoor admission — all under one roof in Umerkot.',
+            hero_urdu: 'گھر بیٹھے اپنا او پی ڈی ٹوکن بک کریں اور اپنی باری پر آئیں',
+            about_title: 'Al-Abbas Medical Centre, Umerkot', tagline: 'Caring for Umerkot',
+            about_text: 'We are a community hospital in Umerkot serving patients from the city and nearby villages. Our team of consultants, nurses and technicians work together so that a patient can see the doctor, get tests done and be treated in one place.',
+            about_points: 'Specialist OPD with fixed days for each doctor\nIn-house lab, X-ray and ultrasound\nOperation theatre and labour room\nPanel patients welcome',
+            mission: 'To give every patient of Umerkot and nearby areas honest, timely and affordable care close to home.',
+            vision: 'A trusted hospital where families get the right doctor, tests and treatment under one roof.',
+            phone: '0348-1102905', whatsapp: '923481102905', address: 'Near Malkani Petrol Pump, Chachro Road, Umerkot, Sindh',
+            map_query: 'Al-Abbas Medical Centre Chachro Road Umerkot', emergency_text: 'Emergency? Come straight to Casualty'
+        },
+        services: [['Specialist OPD', 'Consultants in different specialities on fixed days. Book your token online.', 'fa-user-doctor'], ['Laboratory', 'Blood, urine and other routine and special tests with printed reports.', 'fa-flask-vial'],
+            ['X-Ray', 'X-ray for chest, bones and other examinations.', 'fa-x-ray'], ['Ultrasound', 'Abdomen, pregnancy and other ultrasound scans.', 'fa-wave-square'],
+            ['Indoor admission', 'General ward, semi-private and private rooms for admitted patients.', 'fa-bed-pulse'], ['Operation theatre', 'General surgery, gynaecology, urology and other procedures.', 'fa-syringe'],
+            ['Labour room', 'Normal delivery and C-section with mother and baby care.', 'fa-baby'], ['Casualty', 'Emergency first care for accidents and sudden illness.', 'fa-truck-medical']].map(x => ({ title: x[0], text: x[1], icon: x[2] })),
+        doctors: [], slides: [], stats: [], videos: [], news: [], gallery: [], faq: [], partners: [], booking: { doctors: [], notice: '' }
+    };
+    let SITE = DEF.site, profiles = [], booking = [];
+
+    /* ---------- Header, menu ---------- */
+    const menu = $('menu'), scrim = $('scrim');
+    const closeMenu = () => { menu.classList.remove('open'); scrim.classList.remove('on'); };
+    $('menuBtn').onclick = () => { menu.classList.add('open'); scrim.classList.add('on'); $('navBook').style.display = 'inline-flex'; };
+    scrim.onclick = closeMenu;
+    menu.addEventListener('click', e => {
+        const b = e.target.closest('.dd > button'); if (b) { b.parentNode.classList.toggle('open'); return; }
+        if (e.target.closest('a')) closeMenu();
+    });
+    window.addEventListener('scroll', () => { $('hdr').classList.toggle('sc', scrollY > 10); $('toTop').classList.toggle('on', scrollY > 700); }, { passive: true });
+    $('toTop').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+    /* ---------- Hero slider ---------- */
+    let cur = 0, timer = null;
+    function drawSlides(list) {
+        const s = SITE;
+        const first = { title: '', text: '', image: s.hero_image || '', main: true };
+        const all = [first].concat(list);   // pehli slide hamesha 'Book token' wali, phir admin ki slides
+        $('slides').innerHTML = all.map((x, i) => {
+            const img = x.image ? ' style="background-image:url(\'' + esc(x.image) + '\')"' : '';
+            const inner = x.main
+                ? '<span class="tag"><i class="fas fa-circle-check"></i> ' + esc(s.hero_badge || '') + '</span>' +
+                  '<h1>' + esc(s.hero_title || '') + '<br><span>' + esc(s.hero_highlight || '') + '</span></h1><p>' + esc(s.hero_text || '') + '</p>' +
+                  (s.hero_urdu ? '<p class="ur">' + esc(s.hero_urdu) + '</p>' : '') +
+                  '<div class="cta"><a href="#book" class="btn pri"><i class="fas fa-ticket"></i> Book OPD Token</a><a href="#doctors" class="btn out"><i class="fas fa-user-doctor"></i> Find a doctor</a></div>'
+                : '<span class="tag"><i class="fas fa-hospital"></i> ' + esc(s.name || '') + '</span><h2>' + esc(x.title) + '</h2>' +
+                  (x.text ? '<p>' + esc(x.text) + '</p>' : '') +
+                  '<div class="cta">' + (x.button_text ? '<a href="' + esc(x.button_link || '#book') + '" class="btn pri"' + (/^https?:/.test(x.button_link || '') ? ' target="_blank" rel="noopener"' : '') + '>' + esc(x.button_text) + ' <i class="fas fa-arrow-right"></i></a>' : '') +
+                  '<a href="#book" class="btn out"><i class="fas fa-ticket"></i> Book OPD Token</a></div>';
+            return '<div class="slide' + (x.image ? '' : ' noimg') + (i === 0 ? ' on' : '') + '"' + img + '><div class="wrap sin">' + inner + '</div></div>';
+        }).join('');
+        $('dots').innerHTML = all.map((_, i) => '<button aria-label="Slide ' + (i + 1) + '" class="' + (i === 0 ? 'on' : '') + '" data-i="' + i + '"></button>').join('');
+        $('hnav').style.display = all.length > 1 ? '' : 'none';
+        cur = 0; auto();
+    }
+    function show(i) {
+        const sl = document.querySelectorAll('.slide'), n = sl.length; if (n < 2) return;
+        cur = (i + n) % n;
+        sl.forEach((x, k) => x.classList.toggle('on', k === cur));
+        document.querySelectorAll('#dots button').forEach((x, k) => x.classList.toggle('on', k === cur));
+    }
+    function auto() { clearInterval(timer); if (document.querySelectorAll('.slide').length > 1) timer = setInterval(() => show(cur + 1), 6500); }
+    $('prev').onclick = () => { show(cur - 1); auto(); }; $('next').onclick = () => { show(cur + 1); auto(); };
+    $('dots').onclick = e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.i); auto(); } };
+    let tx = 0; $('home').addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+    $('home').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) { show(cur + (d < 0 ? 1 : -1)); auto(); } });
+
+    /* ---------- Render everything ---------- */
+    function render(r) {
+        const s = SITE = Object.assign({}, DEF.site, ...Object.entries(r.site || {}).filter(([k, v]) => String(v || '').trim() !== '').map(([k, v]) => ({ [k]: v })));
         document.querySelectorAll('[data-s]').forEach(el => { const v = s[el.dataset.s]; if (v !== undefined && v !== null && String(v).trim() !== '') el.textContent = v; });
         const tel = 'tel:' + String(s.phone || '').replace(/[^\d+]/g, '');
-        if (s.phone) document.querySelectorAll('[data-tel]').forEach(a => a.href = tel);
-        if (s.name) document.title = s.name + (s.city ? ' ' + s.city.split(',')[0] : '') + ' — Book OPD Token Online';
-        if (s.announcement) { $('annc').textContent = s.announcement; $('annc').style.display = 'block'; }
-        if (s.logo) { const l = $('logo'); l.classList.add('img'); l.style.backgroundImage = 'url("' + s.logo + '")'; l.innerHTML = ''; }
-        if (s.hero_image) { $('heroImg').style.backgroundImage = 'url("' + s.hero_image + '")'; $('heroImg').style.display = 'block'; }
-        if (s.opd_hours) { $('topHours').style.display = ''; $('cHours').style.display = ''; }
+        document.querySelectorAll('[data-tel]').forEach(a => a.href = tel);
+        document.title = s.name + (s.city ? ' ' + s.city.split(',')[0] : '') + ' — Hospital, OPD & Online Token';
+        $('annc').textContent = s.announcement || ''; $('annc').classList.toggle('hide', !s.announcement);
+        ['logo', 'logo2'].forEach(id => { if (s.logo) { const l = $(id); l.classList.add('img'); l.style.backgroundImage = 'url("' + s.logo + '")'; l.innerHTML = ''; } });
+        $('tbHours').style.display = s.opd_hours ? '' : 'none'; $('cHours').classList.toggle('hide', !s.opd_hours); $('ftHours').classList.toggle('hide', !s.opd_hours);
+        if (s.email) { $('tbMail').style.display = ''; $('tbMailA').href = 'mailto:' + s.email; $('tbMailA').textContent = s.email; $('mailLink').href = 'mailto:' + s.email; $('mailLink').textContent = s.email; $('cMail').classList.remove('hide'); }
         const wa = String(s.whatsapp || '').replace(/\D/g, '');
-        if (wa) $('waLink').href = 'https://wa.me/' + wa; else $('cWa').style.display = 'none';
-        if (s.email) { $('mailLink').href = 'mailto:' + s.email; $('mailLink').textContent = s.email; $('cMail').style.display = ''; }
-        if (s.map_query) {
-            $('mapFrame').src = 'https://www.google.com/maps?q=' + encodeURIComponent(s.map_query) + '&output=embed';
-            $('dirLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.map_query);
-        }
-        if (lines(s.about_points).length) $('aboutPts').innerHTML = lines(s.about_points).map(x => '<li><i class="fas fa-circle-check"></i> ' + esc(x) + '</li>').join('');
-        const pn = lines(s.panels);
-        $('panels').innerHTML = pn.length ? pn.map(x => '<span><i class="fas fa-building-shield" style="color:var(--blue);margin-right:6px"></i>' + esc(x) + '</span>').join('') : '';
-        if (pn.length) $('factPanel').textContent = pn.length === 1 ? pn[0] + ' & more' : pn.slice(0, 2).join(', ') + (pn.length > 2 ? ' & more' : '');
-        if (s.about_image) $('aboutRight').innerHTML = '<div class="photo" style="background-image:url(\'' + esc(s.about_image) + '\')"></div>';
-        if (s.footer_text) { $('ftText').textContent = s.footer_text; $('ftText').style.display = 'block'; }
+        document.querySelectorAll('.waL').forEach(a => { a.href = 'https://wa.me/' + wa; a.style.display = wa ? '' : 'none'; }); $('cWa').classList.toggle('hide', !wa);
+        const q = encodeURIComponent(s.map_query || s.address || s.name);
+        $('mapFrame').src = 'https://www.google.com/maps?q=' + q + '&output=embed';
+        document.querySelectorAll('.dirL, #qaDir').forEach(a => a.href = 'https://www.google.com/maps/search/?api=1&query=' + q);
+        $('aboutPts').innerHTML = lines(s.about_points).map(x => '<li><i class="fas fa-circle-check"></i>' + esc(x) + '</li>').join('');
+        if (s.about_image) { $('aboutPic').style.backgroundImage = 'url("' + s.about_image + '")'; $('aboutPic').querySelector('.ph').style.display = 'none'; }
+        else if (s.hero_image) { $('aboutPic').style.backgroundImage = 'url("' + s.hero_image + '")'; $('aboutPic').querySelector('.ph').style.display = 'none'; }
+        $('ftText').textContent = s.footer_text || '';
         const soc = [['facebook', 'fa-facebook-f'], ['instagram', 'fa-instagram'], ['youtube', 'fa-youtube'], ['tiktok', 'fa-tiktok']].filter(x => /^https?:\/\//.test(s[x[0]] || ''));
-        $('soc').innerHTML = soc.map(x => '<a href="' + esc(s[x[0]]) + '" target="_blank" rel="noopener" aria-label="' + x[0] + '"><i class="fab ' + x[1] + '"></i></a>').join('');
+        const socH = soc.map(x => '<a href="' + esc(s[x[0]]) + '" target="_blank" rel="noopener" aria-label="' + x[0] + '"><i class="fab ' + x[1] + '"></i></a>').join('');
+        $('tbSoc').innerHTML = socH; $('ftSoc').innerHTML = socH;
 
-        // Services
-        if ((r.services || []).length) $('svcGrid').innerHTML = r.services.map(v =>
-            '<div class="svc">' + (v.image ? '<div class="pic" style="background-image:url(\'' + esc(v.image) + '\')"></div>' : '<i class="fas ' + esc(v.icon || 'fa-star') + '"></i>') +
-            '<h3>' + esc(v.title) + '</h3><p>' + esc(v.text) + '</p></div>').join('');
+        drawSlides(r.slides || []);
+
+        // Numbers
+        const st = r.stats || [];
+        $('stats').classList.toggle('hide', !st.length);
+        $('statGrid').className = 'grid ' + (st.length >= 4 ? 'g4' : st.length === 3 ? 'g3' : 'g2');
+        $('statGrid').innerHTML = st.map(x => '<div class="st"><i class="fas ' + esc(x.icon || 'fa-star') + '"></i><b data-n="' + esc(String(x.number).replace(/[^\d.]/g, '')) + '" data-sf="' + esc(x.suffix || '') + '">' + esc(x.number) + esc(x.suffix || '') + '</b><span>' + esc(x.label) + '</span></div>').join('');
+        countUp();
+
+        // Departments
+        const sv = (r.services && r.services.length ? r.services : DEF.services);
+        $('svcGrid').innerHTML = sv.map(v => '<div class="dep reveal">' + (v.image ? '<div class="pic" style="background-image:url(\'' + esc(v.image) + '\')"></div>' : '') +
+            '<div class="b"><div class="ic"><i class="fas ' + esc(v.icon || 'fa-star') + '"></i></div><h3>' + esc(v.title) + '</h3><p>' + esc(v.text) + '</p></div></div>').join('');
+        $('ftSvc').innerHTML = sv.slice(0, 6).map(v => '<li><a href="#services"><i class="fas fa-angle-right"></i> ' + esc(v.title) + '</a></li>').join('');
+        $('ftAbout').textContent = (s.hero_text || '').slice(0, 170);
+
+        // Videos
+        const vids = (r.videos || []).map(v => Object.assign({ yid: ytId(v.url) }, v)).filter(v => v.yid);
+        $('videos').classList.toggle('hide', !vids.length); $('mVideos').classList.toggle('hide', !vids.length);
+        $('vidGrid').innerHTML = vids.map(v => '<button class="vid reveal" data-yt="' + esc(v.yid) + '" style="background-image:url(\'https://i.ytimg.com/vi/' + esc(v.yid) + '/hqdefault.jpg\')"><span class="pl"><i class="fas fa-play"></i></span>' + (v.title ? '<span>' + esc(v.title) + '</span>' : '') + '</button>').join('');
         // News
-        if ((r.news || []).length) {
-            $('newsGrid').innerHTML = r.news.map(n => '<article class="news">' + (n.image ? '<div class="pic" style="background-image:url(\'' + esc(n.image) + '\')"></div>' : '') +
-                '<div class="b">' + (n.date ? '<time>' + esc(fmtDate(n.date)) + '</time>' : '') + '<h3>' + esc(n.title) + '</h3><p>' + esc(n.text) + '</p></div></article>').join('');
-            $('news').style.display = ''; $('navNews').style.display = '';
-        }
+        const nw = r.news || [];
+        $('news').classList.toggle('hide', !nw.length); $('mNews').classList.toggle('hide', !nw.length);
+        $('newsGrid').innerHTML = nw.map(n => { const d = n.date ? new Date(n.date + 'T00:00:00') : null;
+            return '<article class="news reveal"><div class="pic" style="' + (n.image ? 'background-image:url(\'' + esc(n.image) + '\')' : '') + '">' + (d && !isNaN(d) ? '<time><b>' + d.getDate() + '</b><small>' + d.toLocaleDateString('en-GB', { month: 'short' }) + ' ' + d.getFullYear() + '</small></time>' : '') + (n.image ? '' : '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#9bb8de;font-size:46px"><i class="fas fa-newspaper"></i></div>') + '</div>' +
+                '<div class="b"><h3>' + esc(n.title) + '</h3><p>' + esc(n.text) + '</p></div></article>'; }).join('');
         // Gallery
-        if ((r.gallery || []).length) {
-            $('galGrid').innerHTML = r.gallery.map(gp => '<a href="' + esc(gp.image) + '" data-cap="' + esc(gp.caption) + '" style="background-image:url(\'' + esc(gp.image) + '\')">' + (gp.caption ? '<span>' + esc(gp.caption) + '</span>' : '') + '</a>').join('');
-            $('gallery').style.display = '';
-        }
+        const gl = r.gallery || [];
+        $('gallery').classList.toggle('hide', !gl.length); $('mGallery').classList.toggle('hide', !gl.length);
+        $('galGrid').innerHTML = gl.map(g => '<a href="' + esc(g.image) + '" data-cap="' + esc(g.caption) + '"><img loading="lazy" src="' + esc(g.image) + '" alt="' + esc(g.caption || 'Hospital photo') + '">' + (g.caption ? '<span>' + esc(g.caption) + '</span>' : '') + '</a>').join('');
+        $('mMedia').classList.toggle('hide', !vids.length && !nw.length && !gl.length);
+        // Partners
+        const pt = (r.partners && r.partners.length) ? r.partners : lines(s.panels).map(n => ({ name: n }));
+        $('partners').classList.toggle('hide', !pt.length); $('mPartners').classList.toggle('hide', !pt.length);
+        $('partGrid').innerHTML = pt.map(p => { const inner = p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '">' : '<i class="fas fa-building-shield" style="color:var(--blue)"></i> ' + esc(p.name);
+            return /^https?:\/\//.test(p.link || '') ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener" title="' + esc(p.name) + '">' + inner + '</a>' : '<div title="' + esc(p.name) + '">' + inner + '</div>'; }).join('');
         // FAQ
-        if ((r.faq || []).length) {
-            $('faqList').innerHTML = r.faq.map(f => '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>').join('');
-            $('faq').style.display = '';
-        }
-    }
-    $('galGrid').addEventListener('click', e => {
-        const a = e.target.closest('a'); if (!a) return; e.preventDefault();
-        $('lbImg').src = a.getAttribute('href'); $('lbCap').textContent = a.dataset.cap || ''; $('lb').classList.add('on');
-    });
-    $('lb').addEventListener('click', e => { if (e.target.id === 'lb') $('lb').classList.remove('on'); });
+        const fq = r.faq || [];
+        $('faq').classList.toggle('hide', !fq.length); $('mFaq').classList.toggle('hide', !fq.length);
+        $('faqList').innerHTML = fq.map(f => '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>').join('');
 
+        profiles = r.doctors || []; booking = (r.booking && r.booking.doctors) || [];
+        if (r.booking && r.booking.notice) { $('notice').textContent = r.booking.notice; $('notice').style.display = 'block'; }
+        drawDoctors();
+        reveal();
+    }
+    function ytId(u) { const m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
+
+    /* ---------- Numbers count up ---------- */
+    let counted = false;
+    function countUp() {
+        counted = false;
+        const go = () => {
+            if (counted) return;
+            const box = $('stats'); if (box.classList.contains('hide')) return;
+            if (box.getBoundingClientRect().top > innerHeight - 80) return;
+            counted = true;
+            box.querySelectorAll('b[data-n]').forEach(b => {
+                const n = parseFloat(b.dataset.n); if (!(n > 0)) return;
+                const t0 = performance.now(), dec = (b.dataset.n.split('.')[1] || '').length;
+                const step = t => { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+                    b.textContent = (n * e).toLocaleString('en-PK', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + b.dataset.sf; if (k < 1) requestAnimationFrame(step); };
+                requestAnimationFrame(step);
+            });
+        };
+        window.addEventListener('scroll', go, { passive: true }); go();
+    }
+    /* ---------- Reveal on scroll ---------- */
+    let io = null;
+    function reveal() {
+        const els = document.querySelectorAll('.reveal:not(.vis)');
+        if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('vis')); return; }
+        io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+        els.forEach(e => io.observe(e));
+    }
+
+    /* ---------- Lightbox (gallery + video) ---------- */
+    const lb = $('lb'), closeLb = () => { lb.classList.remove('on'); $('lbBody').innerHTML = ''; };
+    $('lbX').onclick = closeLb; lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); closeMenu(); } });
+    $('galGrid').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+        $('lbBody').innerHTML = '<img src="' + esc(a.getAttribute('href')) + '" alt="">'; $('lbCap').textContent = a.dataset.cap || ''; lb.classList.add('on'); });
+    $('vidGrid').addEventListener('click', e => { const b = e.target.closest('[data-yt]'); if (!b) return;
+        $('lbBody').innerHTML = '<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(b.dataset.yt) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe></div>'; $('lbCap').textContent = ''; lb.classList.add('on'); });
+
+    /* ---------- Doctors (admin profiles + online token doctors) ---------- */
+    const initials = n => String(n).replace(/^(dr\.?|prof\.?)\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('');
+    let docFilter = '', docQ = '', cards = [];
+    function drawDoctors() {
+        const linked = {}; profiles.forEach(p => { if (p.booking_id) linked[p.booking_id] = p; });
+        const bk = id => booking.find(d => d.id === id);
+        cards = profiles.map(p => ({ name: p.name, specialty: p.specialty, qualification: p.qualification, about: p.about, photo: p.photo,
+            days: p.days || (bk(p.booking_id) || {}).days || '', timing: p.timing || (bk(p.booking_id) || {}).timing || '', bookId: bk(p.booking_id) ? p.booking_id : '' }))
+            .concat(booking.filter(d => !linked[d.id]).map(d => ({ name: d.name, specialty: d.specialty, days: d.days, timing: d.timing, bookId: d.id })));
+        const specs = [...new Set(cards.map(c => (c.specialty || '').trim()).filter(Boolean))].sort();
+        $('dfilter').innerHTML = (specs.length > 1 ? '<button class="chip' + (docFilter ? '' : ' on') + '" data-sp="">All</button>' + specs.map(x => '<button class="chip' + (docFilter === x ? ' on' : '') + '" data-sp="' + esc(x) + '">' + esc(x) + '</button>').join('') : '') +
+            (cards.length > 6 ? '<span class="dsearch"><i class="fas fa-magnifying-glass"></i><input id="dq" placeholder="Search doctor…" value="' + esc(docQ) + '"></span>' : '');
+        drawCards();
+        const label = d => { const p = linked[d.id]; return (p ? p.name : d.name) + ((p && p.specialty) || d.specialty ? ' — ' + ((p && p.specialty) || d.specialty) : ''); };
+        const keep = $('fDoc').value;
+        $('fDoc').innerHTML = booking.length ? '<option value="">— Choose doctor —</option>' + booking.map(d => '<option value="' + esc(d.id) + '">' + esc(label(d)) + '</option>').join('') : '<option value="">No doctor is taking online tokens right now</option>';
+        if (keep) $('fDoc').value = keep;
+    }
+    function drawCards() {
+        const g = $('docGrid'), ph = SITE.phone || '0348-1102905';
+        const list = cards.filter(c => (!docFilter || (c.specialty || '').trim() === docFilter) && (!docQ || (c.name + ' ' + c.specialty).toLowerCase().includes(docQ.toLowerCase())));
+        if (!cards.length) { g.innerHTML = '<div class="note" style="grid-column:1/-1;text-align:center">Doctor list will appear here soon. Please call <a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>.</div>'; return; }
+        if (!list.length) { g.innerHTML = '<div class="note" style="grid-column:1/-1;text-align:center">No doctor found.</div>'; return; }
+        g.innerHTML = list.map(d => { const dset = String(d.days || '').split(',').map(x => x.trim()).filter(Boolean);
+            return '<div class="doc"><div class="ph" style="' + (d.photo ? 'background-image:url(\'' + esc(d.photo) + '\')' : '') + '">' + (d.photo ? '' : '<div class="ini">' + esc(initials(d.name)) + '</div>') + (d.specialty ? '<span class="sp">' + esc(d.specialty) + '</span>' : '') + '</div>' +
+                '<div class="b"><h3>' + esc(d.name) + '</h3>' + (d.qualification ? '<div class="ql">' + esc(d.qualification) + '</div>' : '') + (d.about ? '<div class="ab">' + esc(d.about) + '</div>' : '') +
+                (dset.length ? '<div class="days">' + DAYS.map(x => '<span class="' + (dset.includes(x) ? 'on' : '') + '">' + x + '</span>').join('') + '</div>' : '') +
+                (d.timing ? '<div class="tm"><i class="fas fa-clock"></i>' + esc(d.timing) + '</div>' : '') +
+                (d.bookId ? '<button class="btn pri" data-doc="' + esc(d.bookId) + '"><i class="fas fa-ticket"></i> Book token</button>' : '<a class="btn ghost" href="tel:' + esc(ph) + '"><i class="fas fa-phone"></i> Call for appointment</a>') + '</div></div>'; }).join('');
+    }
+    $('dfilter').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (!b) return; docFilter = b.dataset.sp;
+        $('dfilter').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); drawCards(); });
+    $('dfilter').addEventListener('input', e => { if (e.target.id === 'dq') { docQ = e.target.value; drawCards(); } });
+    $('docGrid').addEventListener('click', e => { const b = e.target.closest('[data-doc]'); if (!b) return;
+        $('fDoc').value = b.dataset.doc; loadDates(); $('book').scrollIntoView({ behavior: 'smooth' }); });
+
+    /* ---------- Booking ---------- */
+    let pickDate = '', busy = false;
+    const get = q => fetch(API + '?' + new URLSearchParams(q)).then(r => r.json());
+    const post = d => fetch(API, { method: 'POST', body: JSON.stringify(d) }).then(r => r.json());
+    const fmtDate = ymd => new Date(ymd + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+    const shortDate = (ymd, i) => i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : new Date(ymd + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    const normMob = m => { let d = String(m || '').replace(/\D+/g, ''); if (d.indexOf('0092') === 0) d = d.slice(4); if (d.length === 12 && d.indexOf('92') === 0) d = '0' + d.slice(2); if (d.length === 10 && d[0] === '3') d = '0' + d; return d; };
+    function showErr(m) { const e = $('fErr'); e.textContent = m || ''; e.style.display = m ? 'block' : 'none'; }
     function loadDates() {
         pickDate = '';
         const id = $('fDoc').value, box = $('fDates');
@@ -484,82 +736,58 @@ const API_OK = /^https:\/\/script\.google\.com\/.+\/exec\/?$/.test(API);
         box.innerHTML = '<div class="note"><i class="fas fa-spinner fa-spin"></i> Checking free tokens…</div>';
         get({ action: 'avail', doctor: id }).then(r => {
             if (!r.ok) { box.innerHTML = '<div class="note">' + esc(r.error) + '</div>'; return; }
-            box.innerHTML = r.dates.map((d, i) =>
-                '<button type="button" class="dt" data-d="' + d.date + '"' + (d.open ? '' : ' disabled title="' + esc(d.why) + '"') + '><b>' + shortDate(d.date, i) + '</b>' +
+            box.innerHTML = r.dates.map((d, i) => '<button type="button" class="dt" data-d="' + d.date + '"' + (d.open ? '' : ' disabled title="' + esc(d.why) + '"') + '><b>' + shortDate(d.date, i) + '</b>' +
                 '<small>' + (d.open ? d.left + ' token' + (d.left === 1 ? '' : 's') + ' left' : esc(d.why === 'Doctor not available' ? 'Not available' : d.why === 'All online tokens booked' ? 'Full' : 'Closed')) + '</small></button>').join('');
             const first = box.querySelector('.dt:not(:disabled)');
-            if (first) first.click();
-            else box.insertAdjacentHTML('beforeend', '<div class="note" style="grid-column:1/-1">No online tokens in the next days. Please call <a href="tel:03481102905">0348-1102905</a>.</div>');
+            if (first) first.click(); else box.insertAdjacentHTML('beforeend', '<div class="note" style="grid-column:1/-1">No online tokens in the next days. Please call ' + esc(SITE.phone || '') + '.</div>');
         }).catch(() => { box.innerHTML = '<div class="note">Could not load. Check your internet and try again.</div>'; });
     }
     $('fDoc').addEventListener('change', loadDates);
-    $('fDates').addEventListener('click', e => {
-        const b = e.target.closest('.dt'); if (!b || b.disabled) return;
-        pickDate = b.dataset.d;
-        $('fDates').querySelectorAll('.dt').forEach(x => x.classList.toggle('sel', x === b));
-    });
-
-    /* ---------- Book ---------- */
+    $('fDates').addEventListener('click', e => { const b = e.target.closest('.dt'); if (!b || b.disabled) return; pickDate = b.dataset.d;
+        $('fDates').querySelectorAll('.dt').forEach(x => x.classList.toggle('sel', x === b)); });
     $('bookForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (busy) return;
-        showErr('');
+        e.preventDefault(); if (busy) return; showErr('');
         const name = $('fName').value.trim(), mob = normMob($('fMob').value);
         if (!$('fDoc').value) return showErr('Please choose a doctor.');
         if (!pickDate) return showErr('Please choose a day.');
         if (name.length < 2) return showErr('Please enter the patient name.');
         if (!/^03\d{9}$/.test(mob)) return showErr('Please enter a valid mobile number, e.g. 0300-1234567.');
-        busy = true;
-        const btn = $('fBtn'); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking…';
+        busy = true; const btn = $('fBtn'); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking…';
         post({ action: 'book', doctor_id: $('fDoc').value, date: pickDate, name: name, mobile: mob, website: $('fWeb').value }).then(r => {
             if (!r.ok) { showErr(r.error || 'Could not book. Please try again.'); loadDates(); return; }
-            $('rNo').textContent = r.token; $('rName').textContent = r.name; $('rDoc').textContent = r.doctor;
+            const opt = $('fDoc').selectedOptions[0];
+            $('rNo').textContent = r.token; $('rName').textContent = r.name; $('rDoc').textContent = opt ? opt.textContent : r.doctor;
             $('rDate').textContent = fmtDate(r.date); $('rMob').textContent = r.mobile;
             $('rTime').textContent = r.timing || ''; $('rTimeRow').style.display = r.timing ? '' : 'none';
-            $('bookForm').style.display = 'none'; $('res').style.display = 'block';
-            $('res').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            $('qMob').value = r.mobile;
+            $('bookForm').style.display = 'none'; $('res').style.display = 'block'; $('res').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('qMob').value = r.mobile;
         }).catch(() => showErr('Network problem. Please check your internet and try again.'))
           .finally(() => { busy = false; btn.disabled = false; btn.innerHTML = '<i class="fas fa-ticket"></i> Get my token'; });
     });
-    $('again').addEventListener('click', () => {
-        $('res').style.display = 'none'; $('bookForm').style.display = '';
-        $('fName').value = ''; loadDates(); $('fName').focus();
-    });
-
-    /* ---------- My tokens ---------- */
+    $('again').addEventListener('click', () => { $('res').style.display = 'none'; $('bookForm').style.display = ''; $('fName').value = ''; loadDates(); $('fName').focus(); });
     function findMine() {
         const m = normMob($('qMob').value), box = $('qRes');
         if (!/^03\d{9}$/.test(m)) { box.innerHTML = '<div class="note">Enter the mobile number you used.</div>'; return; }
         box.innerHTML = '<div class="note"><i class="fas fa-spinner fa-spin"></i> Searching…</div>';
         get({ action: 'my', mobile: m }).then(r => {
             if (!r.ok) { box.innerHTML = '<div class="note">' + esc(r.error) + '</div>'; return; }
-            box.innerHTML = r.tokens.length ? r.tokens.map(t => '<div class="it"><span class="n">' + t.token + '</span><div><b>' + esc(t.doctor) + '</b><small>' + esc(fmtDate(t.date)) + ' · ' + esc(t.name) + '</small></div></div>').join('')
-                : '<div class="note">No upcoming token on this number.</div>';
+            box.innerHTML = r.tokens.length ? r.tokens.map(t => '<div class="it"><span class="n">' + t.token + '</span><div><b>' + esc(t.doctor) + '</b><small>' + esc(fmtDate(t.date)) + ' · ' + esc(t.name) + '</small></div></div>').join('') : '<div class="note">No upcoming token on this number.</div>';
         }).catch(() => { box.innerHTML = '<div class="note">Network problem. Try again.</div>'; });
     }
     $('qBtn').addEventListener('click', findMine);
     $('qMob').addEventListener('keydown', e => { if (e.key === 'Enter') findMine(); });
 
     /* ---------- Start ---------- */
-    if (!ready) {
-        profiles = []; booking = []; drawDoctors();
+    render(DEF);
+    if (!API_OK) {
         $('fDoc').innerHTML = '<option value="">Online booking starting soon</option>';
-        showErr('Online booking is not switched on yet. Please call 0348-1102905.');
-        $('fBtn').disabled = true;
+        showErr('Online booking is not switched on yet. Please call ' + (SITE.phone || '') + '.'); $('fBtn').disabled = true;
         return;
     }
-    get({ action: 'site' }).then(r => {
-        if (!r.ok) throw new Error(r.error);
-        renderSite(r);
-        profiles = r.doctors || [];
-        booking = (r.booking && r.booking.doctors) || [];
-        if (r.booking && r.booking.notice) { $('notice').textContent = r.booking.notice; $('notice').style.display = 'block'; }
-        drawDoctors();
+    get({ action: 'site' }).then(r => { if (!r.ok) throw new Error(r.error); render(r);
         const pre = new URLSearchParams(location.search).get('doctor');
         if (pre && booking.some(d => d.id === pre)) { $('fDoc').value = pre; loadDates(); }
     }).catch(() => {
-        $('docGrid').innerHTML = '<div class="note" style="grid-column:1/-1;text-align:center">Could not load doctors. Please refresh, or call <a href="tel:03481102905">0348-1102905</a>.</div>';
+        $('docGrid').innerHTML = '<div class="note" style="grid-column:1/-1;text-align:center">Could not load doctors. Please refresh, or call <a href="tel:' + esc(SITE.phone) + '">' + esc(SITE.phone) + '</a>.</div>';
         $('fDoc').innerHTML = '<option value="">Could not load — refresh the page</option>';
     });
 })();
