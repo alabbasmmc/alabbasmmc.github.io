@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website Admin — Al-Abbas Medical Centre</title>
+<meta name="theme-color" content="#0b2e63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2e63'/%3E%3Cpath d='M26 14h12v12h12v12H38v12H26V38H14V26h12z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root { --navy: #0b2e63; --blue: #1d4ed8; --sky: #eff6ff; --ink: #0f172a; --text: #334155; --muted: #64748b; --line: #e2e8f0; --bg: #f4f7fb; --green: #16a34a; --red: #dc2626; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+a { color: var(--blue); }
+.hide { display: none !important; }
+
+/* Login */
+.login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(900px 500px at 80% 0%, #dbeafe, transparent 60%), var(--bg); }
+.login .box { width: 100%; max-width: 380px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 30px; box-shadow: 0 30px 60px -30px rgba(15,59,122,.35); }
+.login .lg { width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(135deg, var(--blue), var(--navy)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 14px; }
+.login h1 { margin: 0 0 4px; font-size: 1.3rem; color: var(--ink); }
+
+/* Layout */
+.app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+.side { background: var(--navy); color: #cbd5e1; padding: 18px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.side .brand { display: flex; gap: 10px; align-items: center; color: #fff; padding: 4px 8px 18px; }
+.side .brand i { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; }
+.side .brand b { display: block; font-size: .92rem; line-height: 1.2; } .side .brand small { font-size: .72rem; opacity: .7; }
+.side .grp { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: #7c93b9; padding: 14px 10px 6px; font-weight: 700; }
+.side a { display: flex; gap: 10px; align-items: center; color: #cbd5e1; text-decoration: none; padding: 9px 10px; border-radius: 10px; font-weight: 600; font-size: .9rem; cursor: pointer; }
+.side a i { width: 18px; text-align: center; color: #93c5fd; }
+.side a:hover { background: rgba(255,255,255,.07); color: #fff; }
+.side a.act { background: #fff; color: var(--navy); } .side a.act i { color: var(--blue); }
+.side a .n { margin-left: auto; background: rgba(255,255,255,.14); border-radius: 20px; padding: 0 8px; font-size: .72rem; }
+.side a.act .n { background: var(--sky); }
+.main { min-width: 0; }
+.top { background: #fff; border-bottom: 1px solid var(--line); padding: 12px 22px; display: flex; gap: 10px; align-items: center; position: sticky; top: 0; z-index: 20; }
+.top h2 { margin: 0; font-size: 1.12rem; color: var(--ink); }
+.top .r { margin-left: auto; display: flex; gap: 8px; }
+.menu { display: none; border: 1px solid var(--line); background: #fff; border-radius: 10px; width: 40px; height: 40px; }
+.page { padding: 22px; max-width: 1150px; }
+@media (max-width: 860px) {
+    .app { grid-template-columns: 1fr; }
+    .side { position: fixed; left: 0; top: 0; bottom: 0; width: 250px; z-index: 50; transform: translateX(-100%); transition: .2s; }
+    .side.open { transform: none; box-shadow: 0 0 0 100vmax rgba(15,23,42,.45); }
+    .menu { display: block; } .page { padding: 14px; } .top { padding: 10px 14px; }
+    .top .r .txt { display: none; }
+}
+
+/* Bits */
+.btn { display: inline-flex; gap: 7px; align-items: center; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: .86rem; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { background: #f8fafc; } .btn.pri { background: var(--blue); border-color: var(--blue); color: #fff; } .btn.pri:hover { background: #1e40af; }
+.btn.red { color: var(--red); border-color: #fecaca; } .btn.sm { padding: 5px 9px; font-size: .78rem; } .btn:disabled { opacity: .6; cursor: wait; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 4px 16px rgba(15,23,42,.04); margin-bottom: 16px; }
+.card-h { padding: 13px 16px; border-bottom: 1px solid #eef2f7; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-weight: 700; color: var(--ink); }
+.card-h > i { color: var(--blue); } .card-h .r { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.card-b { padding: 16px; }
+.hint { font-size: .8rem; color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; }
+.tile span { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.tile b { display: block; font-size: 1.7rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tile i { float: right; color: #bfdbfe; font-size: 22px; }
+
+/* Fields */
+.fg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.fg .full { grid-column: 1 / -1; }
+@media (max-width: 700px) { .fg { grid-template-columns: 1fr; } }
+.fl label { display: block; font-weight: 700; font-size: .8rem; color: var(--ink); margin-bottom: 5px; }
+.fl small { display: block; color: var(--muted); font-size: .75rem; margin-top: 4px; }
+.in { width: 100%; border: 1.5px solid #dbe3ee; border-radius: 10px; padding: 9px 11px; color: var(--ink); background: #fff; }
+.in:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+textarea.in { min-height: 90px; resize: vertical; line-height: 1.5; }
+.days { display: flex; gap: 6px; flex-wrap: wrap; }
+.days label { margin: 0; border: 1.5px solid #dbe3ee; border-radius: 9px; padding: 6px 10px; font-size: .8rem; font-weight: 700; color: var(--muted); cursor: pointer; user-select: none; }
+.days input { display: none; } .days label.on { border-color: #93c5fd; background: var(--sky); color: var(--blue); }
+.fl label.sw { display: inline-flex; margin: 0; font-size: .88rem; }
+.sw { display: inline-flex; gap: 10px; align-items: center; cursor: pointer; font-weight: 600; font-size: .88rem; }
+.sw input { display: none; } .sw span { width: 42px; height: 24px; border-radius: 24px; background: #cbd5e1; position: relative; transition: .2s; flex: none; }
+.sw span::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: .2s; }
+.sw input:checked + span { background: var(--green); } .sw input:checked + span::after { transform: translateX(18px); }
+.img { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.img .pv { width: 92px; height: 92px; border-radius: 14px; border: 1.5px dashed #cbd5e1; background: #f8fafc center/cover no-repeat; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 24px; flex: none; }
+.img .pv.has { border-style: solid; } .img .pv.has i { display: none; }
+.img .act { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; max-height: 168px; overflow: auto; border: 1.5px solid #dbe3ee; border-radius: 10px; padding: 8px; }
+.icons button { height: 40px; border: 1px solid transparent; background: #f8fafc; border-radius: 9px; color: var(--muted); cursor: pointer; font-size: 16px; }
+.icons button.on { border-color: var(--blue); background: var(--sky); color: var(--blue); }
+
+/* Lists */
+.list { display: grid; gap: 10px; }
+.item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; gap: 12px; align-items: center; }
+.item.off { opacity: .55; }
+.item .th { width: 58px; height: 58px; border-radius: 12px; background: var(--sky) center/cover no-repeat; display: flex; align-items: center; justify-content: center; color: var(--blue); font-weight: 800; font-size: 1.1rem; flex: none; }
+.item .tx { flex: 1; min-width: 0; } .item .tx b { color: var(--ink); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .tx small { color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .ac { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.pill { display: inline-block; border-radius: 20px; padding: 1px 9px; font-size: .7rem; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+.pill.g { background: #dcfce7; color: #15803d; } .pill.x { background: #f1f5f9; color: var(--muted); } .pill.b { background: var(--sky); color: var(--blue); } .pill.r { background: #fee2e2; color: #b91c1c; }
+.empty { text-align: center; padding: 36px 16px; color: #94a3b8; } .empty i { font-size: 30px; display: block; margin-bottom: 8px; }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.gal .g { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.gal .g .p { aspect-ratio: 4/3; background: #f1f5f9 center/cover no-repeat; }
+.gal .g .c { padding: 8px 10px; font-size: .82rem; display: flex; gap: 6px; align-items: center; }
+.gal .g .c span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.tbl th { text-align: left; font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 8px 10px; background: #f8fafc; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; }
+.tok { display: inline-flex; min-width: 38px; height: 32px; border-radius: 9px; background: #ede9fe; color: #6d28d9; font-weight: 800; align-items: center; justify-content: center; }
+
+/* Modal + toast */
+.modal { position: fixed; inset: 0; background: rgba(15,23,42,.5); display: flex; align-items: flex-start; justify-content: center; padding: 30px 14px; z-index: 100; overflow-y: auto; }
+.modal .mb { background: #fff; border-radius: 18px; width: 100%; max-width: 640px; box-shadow: 0 30px 70px rgba(0,0,0,.3); }
+.modal .mh { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; font-weight: 800; color: var(--ink); font-size: 1.05rem; }
+.modal .mh button { margin-left: auto; border: 0; background: none; font-size: 20px; color: var(--muted); cursor: pointer; }
+.modal .mc { padding: 20px; } .modal .mf { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; gap: 8px; justify-content: flex-end; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: .9rem; z-index: 200; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.toast.err { background: var(--red); }
+.loading { position: fixed; inset: 0; background: rgba(255,255,255,.6); display: flex; align-items: center; justify-content: center; z-index: 150; font-weight: 700; color: var(--navy); gap: 10px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.tabs button { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 14px; font-weight: 700; color: var(--text); cursor: pointer; }
+.tabs button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="login" id="login">
+    <form class="box" id="loginForm">
+        <div class="lg"><i class="fas fa-lock"></i></div>
+        <h1>Website Admin</h1>
+        <div class="hint" style="margin-bottom:18px">Al-Abbas Medical Centre, Umerkot</div>
+        <div class="fl"><label>Password</label><input class="in" type="password" id="pw" autocomplete="current-password" required></div>
+        <div class="hint" id="loginErr" style="color:var(--red);margin-top:8px"></div>
+        <button class="btn pri" id="loginBtn" style="width:100%;justify-content:center;margin-top:16px;padding:12px"><i class="fas fa-right-to-bracket"></i> Log in</button>
+        <div class="hint" style="margin-top:14px">Forgot the password? In Google Apps Script run <b>resetAdminPassword</b>.</div>
+    </form>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="app hide" id="app">
+    <aside class="side" id="side">
+        <div class="brand"><i class="fas fa-hospital"></i><div><b id="sbName">Al-Abbas Medical Centre</b><small>Website admin</small></div></div>
+        <a data-p="dash"><i class="fas fa-gauge"></i> Dashboard</a>
+        <a data-p="bookings"><i class="fas fa-ticket"></i> Online tokens</a>
+        <div class="grp">Website content</div>
+        <a data-p="profiles"><i class="fas fa-user-doctor"></i> Doctors <span class="n" id="nProfiles">0</span></a>
+        <a data-p="services"><i class="fas fa-briefcase-medical"></i> Services <span class="n" id="nServices">0</span></a>
+        <a data-p="news"><i class="fas fa-newspaper"></i> News &amp; notices <span class="n" id="nNews">0</span></a>
+        <a data-p="gallery"><i class="fas fa-images"></i> Gallery <span class="n" id="nGallery">0</span></a>
+        <a data-p="faq"><i class="fas fa-circle-question"></i> FAQ <span class="n" id="nFaq">0</span></a>
+        <div class="grp">Settings</div>
+        <a data-p="site"><i class="fas fa-sliders"></i> Website settings</a>
+        <a data-p="password"><i class="fas fa-key"></i> Change password</a>
+        <a id="logout"><i class="fas fa-right-from-bracket"></i> Log out</a>
+    </aside>
+    <div class="main">
+        <div class="top">
+            <button class="menu" onclick="document.getElementById('side').classList.add('open')"><i class="fas fa-bars"></i></button>
+            <h2 id="pgTitle">Dashboard</h2>
+            <div class="r"><a class="btn" href="./" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i><span class="txt"> View website</span></a></div>
+        </div>
+        <div class="page" id="page"></div>
+    </div>
+</div>
+
+<div class="modal hide" id="modal"><div class="mb">
+    <div class="mh"><span id="mTitle"></span><button type="button" onclick="closeModal()">&times;</button></div>
+    <form id="mForm" autocomplete="off"><div class="mc" id="mBody"></div>
+        <div class="mf"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" id="mSave"><i class="fas fa-floppy-disk"></i> Save</button></div></form>
+</div></div>
+<div class="loading hide" id="loading"><i class="fas fa-spinner fa-spin"></i> <span id="loadTxt">Please wait…</span></div>
+
+<script>
+/* ===================================================================
+   ONLY CHANGE THIS: same Google Apps Script URL as in index.html
+   =================================================================== */
+const API_URL = 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const ICONS = ['fa-user-doctor', 'fa-stethoscope', 'fa-flask-vial', 'fa-vial', 'fa-microscope', 'fa-x-ray', 'fa-wave-square', 'fa-heart-pulse', 'fa-bed-pulse', 'fa-syringe', 'fa-baby', 'fa-person-pregnant', 'fa-truck-medical', 'fa-kit-medical', 'fa-pills', 'fa-prescription-bottle-medical', 'fa-tooth', 'fa-eye', 'fa-ear-listen', 'fa-lungs', 'fa-brain', 'fa-bone', 'fa-hand-holding-medical', 'fa-hospital', 'fa-house-medical', 'fa-notes-medical', 'fa-file-medical', 'fa-droplet', 'fa-weight-scale', 'fa-child', 'fa-person-cane', 'fa-wheelchair', 'fa-shield-heart', 'fa-user-nurse', 'fa-capsules', 'fa-thermometer'];
+let TOKEN = '', DATA = null, PAGE = 'dash', saving = false;
+
+/* ---------- API ---------- */
+function api(d, quiet) {
+    if (!quiet) busy(true);
+    d.token = TOKEN;
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify(d) }).then(r => r.json())
+        .catch(() => ({ ok: false, error: 'Network problem. Check internet and try again.' }))
+        .then(r => {
+            if (!quiet) busy(false);
+            if (!r.ok && r.relogin) { logout(true); toast('Session expired. Please log in again.', true); }
+            return r;
+        });
+}
+function busy(on, txt) { $('loading').classList.toggle('hide', !on); $('loadTxt').textContent = txt || 'Please wait…'; }
+function toast(m, err) {
+    const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = m;
+    document.body.appendChild(t); setTimeout(() => t.remove(), err ? 4500 : 2500);
+}
+
+/* ---------- Login ---------- */
+$('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API_URL)) { $('loginErr').textContent = 'API_URL is not set in admin.html.'; return; }
+    $('loginErr').textContent = ''; $('loginBtn').disabled = true;
+    api({ action: 'login', password: $('pw').value }, true).then(r => {
+        $('loginBtn').disabled = false;
+        if (!r.ok) { $('loginErr').textContent = r.error; return; }
+        TOKEN = r.token;
+        try { localStorage.setItem('aamc_adm', JSON.stringify({ t: TOKEN, at: Date.now() })); } catch (x) {}
+        $('pw').value = ''; start();
+    });
+});
+function logout(silent) {
+    if (!silent && TOKEN) api({ action: 'admin_logout' }, true);
+    TOKEN = ''; DATA = null;
+    try { localStorage.removeItem('aamc_adm'); } catch (x) {}
+    $('app').classList.add('hide'); $('login').classList.remove('hide');
+}
+$('logout').addEventListener('click', () => logout());
+
+function start() {
+    busy(true, 'Loading…');
+    api({ action: 'admin_load' }, true).then(r => {
+        busy(false);
+        if (!r.ok) { if (!r.relogin) toast(r.error, true); return; }
+        DATA = r;
+        $('login').classList.add('hide'); $('app').classList.remove('hide');
+        counts(); go(location.hash.slice(1) || 'dash');
+    });
+}
+function counts() {
+    $('sbName').textContent = DATA.site.name || 'Website';
+    $('nProfiles').textContent = DATA.content.profiles.length; $('nServices').textContent = DATA.content.services.length;
+    $('nNews').textContent = DATA.content.news.length; $('nGallery').textContent = DATA.content.gallery.length; $('nFaq').textContent = DATA.content.faq.length;
+}
+
+/* ---------- Pages ---------- */
+const TITLES = { dash: 'Dashboard', bookings: 'Online tokens', profiles: 'Doctors', services: 'Services', news: 'News & notices', gallery: 'Gallery', faq: 'FAQ', site: 'Website settings', password: 'Change password' };
+document.querySelectorAll('.side a[data-p]').forEach(a => a.addEventListener('click', () => go(a.dataset.p)));
+function go(p) {
+    if (!TITLES[p]) p = 'dash';
+    PAGE = p; location.hash = p;
+    document.querySelectorAll('.side a[data-p]').forEach(a => a.classList.toggle('act', a.dataset.p === p));
+    $('side').classList.remove('open');
+    $('pgTitle').textContent = TITLES[p];
+    ({ dash: pgDash, bookings: pgBookings, site: pgSite, password: pgPassword }[p] || pgList)(p);
+    window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { if ($('side').classList.contains('open') && !e.target.closest('#side') && !e.target.closest('.menu')) $('side').classList.remove('open'); });
+
+function pgDash() {
+    const c = DATA.content, bd = DATA.booking_doctors || [];
+    $('page').innerHTML =
+        '<div class="tiles">' +
+        tile('Doctors on website', c.profiles.filter(x => x.show === '1').length, 'fa-user-doctor', 'profiles') +
+        tile('Services', c.services.filter(x => x.show === '1').length, 'fa-briefcase-medical', 'services') +
+        tile('News & notices', c.news.filter(x => x.show === '1').length, 'fa-newspaper', 'news') +
+        tile('Online tokens today', '…', 'fa-ticket', 'bookings', 'tToday') + '</div>' +
+        '<div class="card"><div class="card-h"><i class="fas fa-ticket"></i> Doctors taking online tokens<span class="r hint" style="font-weight:500">Set in the hospital software → Online Tokens</span></div><div class="card-b">' +
+        (bd.length ? '<table class="tbl"><thead><tr><th>Doctor</th><th>Days</th><th>Timing</th></tr></thead><tbody>' + bd.map(d => '<tr><td><b>' + esc(d.name) + '</b>' + (d.specialty ? '<div class="hint">' + esc(d.specialty) + '</div>' : '') + '</td><td>' + esc(d.days || 'All days') + '</td><td>' + esc(d.timing || '—') + '</td></tr>').join('') + '</tbody></table>'
+            : '<div class="empty"><i class="fas fa-plug"></i>No doctor is taking online tokens yet. Turn them on in the hospital software → Online Tokens → Doctors &amp; numbers.</div>') +
+        '</div></div>' +
+        '<div class="card"><div class="card-h"><i class="fas fa-lightbulb"></i> Quick help</div><div class="card-b hint" style="font-size:.88rem;line-height:1.8">' +
+        '• <b>Doctors</b>: add photo, speciality, qualification and days. Link a doctor to "Online token" so the Book button shows on the website.<br>' +
+        '• <b>Services</b>, <b>News</b>, <b>Gallery</b>, <b>FAQ</b>: add, edit, hide or reorder with the arrows.<br>' +
+        '• <b>Website settings</b>: hospital name, home page text, about, phone, address, map and social links.<br>' +
+        '• Changes show on the website within about 2 minutes.</div></div>';
+    api({ action: 'admin_bookings', from: DATA.today, to: DATA.today }, true).then(r => { if (r.ok && $('tToday')) $('tToday').textContent = r.bookings.filter(b => b.status === 'booked').length; });
+}
+function tile(l, n, ic, p, id) { return '<div class="tile" onclick="go(\'' + p + '\')"><i class="fas ' + ic + '"></i><span>' + l + '</span><b' + (id ? ' id="' + id + '"' : '') + '>' + n + '</b></div>'; }
+
+/* ---------- Bookings ---------- */
+let bkFrom = '', bkTo = '';
+function pgBookings() {
+    if (!bkFrom) { bkFrom = DATA.today; bkTo = addDays(DATA.today, 6); }
+    $('page').innerHTML = '<div class="card"><div class="card-b" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">' +
+        '<div class="fl"><label>From</label><input class="in" type="date" id="bkF" value="' + bkFrom + '"></div>' +
+        '<div class="fl"><label>To</label><input class="in" type="date" id="bkT" value="' + bkTo + '"></div>' +
+        '<button class="btn pri" id="bkGo"><i class="fas fa-magnifying-glass"></i> Show</button>' +
+        '<span class="hint" style="margin-left:auto">Cancelled tokens also show as cancelled in the hospital software.</span></div></div><div id="bkList"><div class="empty"><i class="fas fa-spinner fa-spin"></i>Loading…</div></div>';
+    $('bkGo').onclick = () => { bkFrom = $('bkF').value; bkTo = $('bkT').value || bkFrom; loadBookings(); };
+    loadBookings();
+}
+function loadBookings() {
+    api({ action: 'admin_bookings', from: bkFrom, to: bkTo }, true).then(r => {
+        const box = $('bkList'); if (!box) return;
+        if (!r.ok) { box.innerHTML = '<div class="empty">' + esc(r.error) + '</div>'; return; }
+        if (!r.bookings.length) { box.innerHTML = '<div class="card"><div class="empty"><i class="fas fa-inbox"></i>No online tokens in these days.</div></div>'; return; }
+        const groups = {};
+        r.bookings.forEach(b => { const k = b.date + '|' + b.doctor_name; (groups[k] = groups[k] || []).push(b); });
+        box.innerHTML = Object.keys(groups).map(k => {
+            const [d, doc] = k.split('|'), list = groups[k], n = list.filter(b => b.status === 'booked').length;
+            return '<div class="card"><div class="card-h"><i class="fas fa-calendar-day"></i> ' + esc(niceDate(d)) + ' · ' + esc(doc) + '<span class="r hint">' + n + ' booked</span></div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Token</th><th>Patient</th><th>Mobile</th><th>Status</th><th>Booked at</th><th></th></tr></thead><tbody>' +
+                list.map(b => '<tr><td><span class="tok">' + esc(b.seq) + '</span></td><td><b>' + esc(b.patient_name) + '</b></td><td><a href="tel:' + esc(b.mobile) + '">' + esc(b.mobile) + '</a></td><td>' +
+                    (b.status === 'booked' ? '<span class="pill g" style="margin:0">Booked</span>' : '<span class="pill x" style="margin:0">Cancelled</span>' + (b.note ? '<div class="hint">' + esc(b.note) + '</div>' : '')) + '</td><td class="hint">' + esc(b.created_at) + '</td><td style="text-align:right">' +
+                    (b.status === 'booked' ? '<button class="btn sm red" onclick="cancelBk(\'' + esc(b.booking_id) + '\',\'' + esc(b.seq) + '\')"><i class="fas fa-ban"></i> Cancel</button>' : '') + '</td></tr>').join('') + '</tbody></table></div></div>';
+        }).join('');
+    });
+}
+function cancelBk(id, seq) {
+    const note = prompt('Cancel online token ' + seq + '? Reason (optional):', '');
+    if (note === null) return;
+    api({ action: 'admin_cancel', booking_id: id, note: note || 'Cancelled by admin (website)' }).then(r => { if (!r.ok) return toast(r.error, true); toast('Token cancelled'); loadBookings(); });
+}
+
+/* ---------- Content lists (doctors, services, news, gallery, faq) ---------- */
+const FORMS = {
+    profiles: { one: 'doctor', fields: [
+        { k: 'photo', t: 'image', l: 'Photo', size: 700, sq: true, help: 'A clear face photo looks best (square).' },
+        { k: 'name', l: 'Name', req: true, ph: 'Dr. …' }, { k: 'specialty', l: 'Speciality', ph: 'e.g. Gynaecologist' },
+        { k: 'qualification', l: 'Qualification', ph: 'e.g. MBBS, FCPS (Gynae)', full: true },
+        { k: 'days', t: 'days', l: 'OPD days', full: true }, { k: 'timing', l: 'Timing', ph: 'e.g. 10 AM – 2 PM' },
+        { k: 'booking_id', t: 'bookdoc', l: 'Online token', help: 'Link to the doctor in the hospital software to show the "Book token" button.' },
+        { k: 'about', t: 'area', l: 'About the doctor (optional)', full: true }, { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
+    services: { one: 'service', fields: [
+        { k: 'title', l: 'Service name', req: true, full: true }, { k: 'text', t: 'area', l: 'Short description', full: true },
+        { k: 'icon', t: 'icon', l: 'Icon', full: true }, { k: 'image', t: 'image', l: 'Picture (optional)', size: 1000, full: true },
+        { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
+    news: { one: 'news / notice', fields: [
+        { k: 'title', l: 'Title', req: true, full: true }, { k: 'date', t: 'date', l: 'Date' },
+        { k: 'image', t: 'image', l: 'Picture (optional)', size: 1200 }, { k: 'text', t: 'area', l: 'Details', full: true },
+        { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
+    gallery: { one: 'photo', fields: [
+        { k: 'image', t: 'image', l: 'Photo', req: true, size: 1400, full: true }, { k: 'caption', l: 'Caption', full: true },
+        { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
+    faq: { one: 'question', fields: [
+        { k: 'q', l: 'Question', req: true, full: true }, { k: 'a', t: 'area', l: 'Answer', req: true, full: true },
+        { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
+};
+function pgList(t) {
+    const list = DATA.content[t], f = FORMS[t];
+    let body;
+    if (!list.length) body = '<div class="card"><div class="empty"><i class="fas fa-inbox"></i>Nothing added yet.</div></div>';
+    else if (t === 'gallery') body = '<div class="gal">' + list.map((r, i) => '<div class="g' + (r.show === '1' ? '' : ' off') + '" style="' + (r.show === '1' ? '' : 'opacity:.55') + '"><div class="p" style="background-image:url(\'' + esc(r.image) + '\')"></div><div class="c"><span>' + esc(r.caption || '—') + '</span>' + itemBtns(t, r, i, list.length) + '</div></div>').join('') + '</div>';
+    else body = '<div class="list">' + list.map((r, i) => {
+        let th = '', title = '', sub = '';
+        if (t === 'profiles') { th = r.photo ? '' : initials(r.name); title = r.name; const bd = (DATA.booking_doctors || []).find(x => x.id === r.booking_id); sub = [r.specialty, r.qualification].filter(Boolean).join(' · ') + (bd ? ' <span class="pill b">Online token</span>' : ''); }
+        if (t === 'services') { th = '<i class="fas ' + esc(r.icon || 'fa-star') + '"></i>'; title = r.title; sub = esc(r.text); }
+        if (t === 'news') { th = r.image ? '' : '<i class="fas fa-newspaper"></i>'; title = r.title; sub = esc(r.date ? niceDate(r.date) : '') + (r.text ? ' · ' + esc(r.text) : ''); }
+        if (t === 'faq') { th = '<i class="fas fa-circle-question"></i>'; title = r.q; sub = esc(r.a); }
+        const img = t === 'profiles' ? r.photo : t === 'news' || t === 'services' ? r.image : '';
+        return '<div class="item' + (r.show === '1' ? '' : ' off') + '"><div class="th" style="' + (img ? 'background-image:url(\'' + esc(img) + '\')' : '') + '">' + (img ? '' : th) + '</div>' +
+            '<div class="tx"><b>' + esc(title) + (r.show === '1' ? '' : ' <span class="pill x">Hidden</span>') + '</b><small>' + (t === 'profiles' ? sub : sub) + '</small></div><div class="ac">' + itemBtns(t, r, i, list.length) + '</div></div>';
+    }).join('') + '</div>';
+    $('page').innerHTML = '<div class="card"><div class="card-h"><i class="fas fa-list"></i> ' + esc(TITLES[t]) + ' <span class="hint" style="font-weight:500">' + list.length + ' item' + (list.length === 1 ? '' : 's') + ' · use the arrows to change order</span><span class="r"><button class="btn pri" onclick="editItem(\'' + t + '\')"><i class="fas fa-plus"></i> Add ' + esc(f.one) + '</button></span></div></div>' + body;
+}
+function itemBtns(t, r, i, n) {
+    return '<button class="btn sm" title="Up" ' + (i === 0 ? 'disabled' : '') + ' onclick="move(\'' + t + '\',' + i + ',-1)"><i class="fas fa-arrow-up"></i></button>' +
+        '<button class="btn sm" title="Down" ' + (i === n - 1 ? 'disabled' : '') + ' onclick="move(\'' + t + '\',' + i + ',1)"><i class="fas fa-arrow-down"></i></button>' +
+        '<button class="btn sm" title="' + (r.show === '1' ? 'Hide' : 'Show') + '" onclick="toggleShow(\'' + t + '\',\'' + esc(r.id) + '\')"><i class="fas ' + (r.show === '1' ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' +
+        '<button class="btn sm" onclick="editItem(\'' + t + '\',\'' + esc(r.id) + '\')"><i class="fas fa-pen"></i><span class="txt"> Edit</span></button>' +
+        '<button class="btn sm red" title="Delete" onclick="delItem(\'' + t + '\',\'' + esc(r.id) + '\')"><i class="fas fa-trash"></i></button>';
+}
+function move(t, i, dir) {
+    const list = DATA.content[t], j = i + dir;
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    list.forEach((r, k) => r.sort = String(k + 1));
+    pgList(t);
+    api({ action: 'admin_order', table: t, ids: list.map(r => r.id) }, true).then(r => { if (!r.ok) toast(r.error, true); });
+}
+function toggleShow(t, id) {
+    const r = DATA.content[t].find(x => x.id === id); if (!r) return;
+    const show = r.show === '1' ? '0' : '1';
+    api({ action: 'admin_save', table: t, row: { id: id, show: show } }).then(res => { if (!res.ok) return toast(res.error, true); r.show = show; pgList(t); toast(show === '1' ? 'Now shown on website' : 'Hidden from website'); });
+}
+function delItem(t, id) {
+    const r = DATA.content[t].find(x => x.id === id); if (!r) return;
+    if (!confirm('Delete "' + (r.name || r.title || r.q || r.caption || 'this item') + '"? It will be removed from the website.')) return;
+    api({ action: 'admin_delete', table: t, id: id }).then(res => {
+        if (!res.ok) return toast(res.error, true);
+        DATA.content[t] = DATA.content[t].filter(x => x.id !== id); counts(); pgList(t); toast('Deleted');
+    });
+}
+
+/* ---------- Edit form (modal) ---------- */
+let mSubmit = null;
+function editItem(t, id) {
+    const f = FORMS[t], r = id ? DATA.content[t].find(x => x.id === id) : { show: '1', date: DATA.today };
+    $('mTitle').textContent = (id ? 'Edit ' : 'Add ') + f.one;
+    $('mBody').innerHTML = '<div class="fg">' + f.fields.map(x => field(x, r[x.k])).join('') + '</div>';
+    wireFields($('mBody'));
+    mSubmit = () => {
+        const row = readFields($('mBody'), f.fields); if (!row) return;
+        if (id) row.id = id;
+        api({ action: 'admin_save', table: t, row: row }).then(res => {
+            if (!res.ok) return toast(res.error, true);
+            const list = DATA.content[t], k = list.findIndex(x => x.id === res.row.id);
+            if (k >= 0) list[k] = res.row; else list.push(res.row);
+            counts(); closeModal(); pgList(t); toast('Saved — website updates in about 2 minutes');
+        });
+    };
+    $('modal').classList.remove('hide');
+    const first = $('mBody').querySelector('input.in, textarea.in'); if (first && !('ontouchstart' in window)) first.focus();
+}
+$('mForm').addEventListener('submit', e => { e.preventDefault(); if (mSubmit) mSubmit(); });
+function closeModal() { $('modal').classList.add('hide'); mSubmit = null; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').classList.contains('hide')) closeModal(); });
+
+function field(x, v) {
+    v = v == null ? '' : String(v);
+    const req = x.req ? ' <span style="color:var(--red)">*</span>' : '';
+    const wrap = h => '<div class="fl' + (x.full ? ' full' : '') + '" data-k="' + x.k + '" data-t="' + (x.t || 'text') + '"' + (x.req ? ' data-req="1"' : '') + '><label>' + esc(x.l) + req + '</label>' + h + (x.help ? '<small>' + esc(x.help) + '</small>' : '') + '</div>';
+    if (x.t === 'area') return wrap('<textarea class="in" data-v>' + esc(v) + '</textarea>');
+    if (x.t === 'date') return wrap('<input class="in" type="date" data-v value="' + esc(v) + '">');
+    if (x.t === 'switch') return wrap('<label class="sw"><input type="checkbox" data-v ' + (v === '1' ? 'checked' : '') + '><span></span> Visible to patients</label>');
+    if (x.t === 'days') { const on = v ? v.split(',') : []; return wrap('<div class="days">' + DAYS.map(d => '<label class="' + (on.includes(d) ? 'on' : '') + '"><input type="checkbox" value="' + d + '" ' + (on.includes(d) ? 'checked' : '') + '>' + d + '</label>').join('') + '</div><small>Leave all off if not fixed.</small>'); }
+    if (x.t === 'bookdoc') { const bd = DATA.booking_doctors || []; return wrap('<select class="in" data-v><option value="">— No online token —</option>' + bd.map(d => '<option value="' + esc(d.id) + '" ' + (d.id === v ? 'selected' : '') + '>' + esc(d.name) + (d.specialty ? ' (' + esc(d.specialty) + ')' : '') + '</option>').join('') + '</select>'); }
+    if (x.t === 'icon') return wrap('<input type="hidden" data-v value="' + esc(v || 'fa-star') + '"><div class="icons">' + ICONS.map(ic => '<button type="button" class="' + (ic === (v || 'fa-star') ? 'on' : '') + '" data-ic="' + ic + '"><i class="fas ' + ic + '"></i></button>').join('') + '</div>');
+    if (x.t === 'image') return wrap('<div class="img"><div class="pv' + (v ? ' has' : '') + '" style="' + (v ? 'background-image:url(\'' + esc(v) + '\')' : '') + '"><i class="fas fa-image"></i></div><div class="act">' +
+        '<input type="hidden" data-v value="' + esc(v) + '"><div style="display:flex;gap:6px;flex-wrap:wrap"><label class="btn sm" style="margin:0"><i class="fas fa-upload"></i> Upload picture<input type="file" accept="image/*" hidden data-size="' + (x.size || 1000) + '"' + (x.sq ? ' data-sq="1"' : '') + '></label>' +
+        '<button type="button" class="btn sm red" data-clear><i class="fas fa-xmark"></i> Remove</button></div><small class="hint" data-st>JPG or PNG from your phone or computer.</small></div></div>');
+    return wrap('<input class="in" data-v value="' + esc(v) + '" placeholder="' + esc(x.ph || '') + '">');
+}
+function wireFields(root) {
+    root.querySelectorAll('.days input').forEach(c => c.addEventListener('change', () => c.parentNode.classList.toggle('on', c.checked)));
+    root.querySelectorAll('.icons').forEach(g => g.addEventListener('click', e => {
+        const b = e.target.closest('[data-ic]'); if (!b) return;
+        g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+        g.parentNode.querySelector('[data-v]').value = b.dataset.ic;
+    }));
+    root.querySelectorAll('.img').forEach(box => {
+        const hid = box.querySelector('[data-v]'), pv = box.querySelector('.pv'), st = box.querySelector('[data-st]');
+        const set = url => { hid.value = url; pv.style.backgroundImage = url ? 'url("' + url + '")' : ''; pv.classList.toggle('has', !!url); };
+        box.querySelector('[data-clear]').onclick = () => set('');
+        box.querySelector('input[type=file]').addEventListener('change', function () {
+            const file = this.files[0]; if (!file) return;
+            st.textContent = 'Preparing picture…'; $('mSave').disabled = true;
+            shrink(file, +this.dataset.size, !!this.dataset.sq).then(data => {
+                st.textContent = 'Uploading…';
+                return api({ action: 'admin_upload', data: data, name: file.name }, true);
+            }).then(r => {
+                $('mSave').disabled = false;
+                if (!r.ok) { st.textContent = r.error; toast(r.error, true); return; }
+                set(r.url); st.textContent = 'Uploaded ✓';
+            }).catch(err => { $('mSave').disabled = false; st.textContent = 'Could not read this picture.'; });
+            this.value = '';
+        });
+    });
+}
+function readFields(root, fields) {
+    const row = {};
+    for (const x of fields) {
+        const el = root.querySelector('.fl[data-k="' + x.k + '"]');
+        let v;
+        if (x.t === 'switch') v = el.querySelector('[data-v]').checked ? '1' : '0';
+        else if (x.t === 'days') v = [...el.querySelectorAll('input:checked')].map(c => c.value).join(',');
+        else v = el.querySelector('[data-v]').value.trim();
+        if (x.req && !v) { toast('Please fill: ' + x.l, true); const i = el.querySelector('.in'); if (i) i.focus(); return null; }
+        row[x.k] = v;
+    }
+    return row;
+}
+/* Picture chhoti kar do (jaldi upload, website tez) */
+function shrink(file, max, square) {
+    return new Promise((res, rej) => {
+        const img = new Image(), url = URL.createObjectURL(file);
+        img.onload = () => {
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+            if (square) { const m = Math.min(sw, sh); sx = (sw - m) / 2; sy = (sh - m) / 2; sw = sh = m; }
+            const k = Math.min(1, max / Math.max(sw, sh)), c = document.createElement('canvas');
+            c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+            const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+            g.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .85));
+        };
+        img.onerror = rej; img.src = url;
+    });
+}
+
+/* ---------- Website settings ---------- */
+const SITE_GROUPS = [
+    ['General', [{ k: 'name', l: 'Hospital name', req: true }, { k: 'city', l: 'City / area' }, { k: 'logo', t: 'image', l: 'Logo (optional)', size: 400, sq: true },
+        { k: 'announcement', t: 'area', l: 'Announcement bar (top of website)', help: 'e.g. "OPD closed on Sunday 14 Dec". Leave empty to hide.', full: true }]],
+    ['Home page', [{ k: 'hero_badge', l: 'Small badge text', full: true }, { k: 'hero_title', l: 'Big heading (line 1)' }, { k: 'hero_highlight', l: 'Big heading (line 2, blue)' },
+        { k: 'hero_text', t: 'area', l: 'Text under heading', full: true }, { k: 'hero_urdu', l: 'Urdu line', full: true },
+        { k: 'hero_image', t: 'image', l: 'Hospital photo (optional, shows on home page)', size: 1600, full: true }]],
+    ['About', [{ k: 'about_title', l: 'Heading', full: true }, { k: 'about_text', t: 'area', l: 'About text', full: true },
+        { k: 'about_points', t: 'area', l: 'Points (one per line)', full: true }, { k: 'panels', t: 'area', l: 'Panels / insurance we accept (one per line)', full: true },
+        { k: 'about_image', t: 'image', l: 'Photo (optional)', size: 1400, full: true }]],
+    ['Contact', [{ k: 'phone', l: 'Phone' }, { k: 'whatsapp', l: 'WhatsApp number', help: 'With country code, no + or spaces: 923481102905' },
+        { k: 'email', l: 'Email' }, { k: 'opd_hours', l: 'OPD hours', help: 'e.g. Mon–Sat, 9 AM – 9 PM' },
+        { k: 'address', t: 'area', l: 'Address', full: true }, { k: 'map_query', l: 'Google Maps search text', help: 'What to search on Google Maps to find the hospital.', full: true },
+        { k: 'emergency_text', l: 'Emergency line (top bar)', full: true }]],
+    ['Social & footer', [{ k: 'facebook', l: 'Facebook page link' }, { k: 'instagram', l: 'Instagram link' }, { k: 'youtube', l: 'YouTube link' }, { k: 'tiktok', l: 'TikTok link' },
+        { k: 'footer_text', t: 'area', l: 'Footer text (optional)', full: true }]],
+];
+let siteTab = 0;
+function pgSite() {
+    const [name, fields] = SITE_GROUPS[siteTab];
+    $('page').innerHTML = '<div class="tabs">' + SITE_GROUPS.map((g, i) => '<button class="' + (i === siteTab ? 'on' : '') + '" onclick="siteTab=' + i + ';pgSite()">' + g[0] + '</button>').join('') + '</div>' +
+        '<form class="card" id="siteForm"><div class="card-h"><i class="fas fa-sliders"></i> ' + name + '<span class="r"><button class="btn pri"><i class="fas fa-floppy-disk"></i> Save</button></span></div><div class="card-b"><div class="fg">' +
+        fields.map(x => field(x, DATA.site[x.k])).join('') + '</div></div></form>';
+    wireFields($('page'));
+    $('siteForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const vals = readFields($('siteForm'), fields); if (!vals) return;
+        api({ action: 'admin_site', site: vals }).then(r => { if (!r.ok) return toast(r.error, true); DATA.site = r.site; counts(); toast('Saved — website updates in about 2 minutes'); });
+    });
+}
+
+/* ---------- Password ---------- */
+function pgPassword() {
+    $('page').innerHTML = '<form class="card" id="pwForm" style="max-width:480px"><div class="card-h"><i class="fas fa-key"></i> Change admin password</div><div class="card-b" style="display:grid;gap:14px">' +
+        '<div class="fl"><label>Old password</label><input class="in" type="password" id="pwO" required autocomplete="current-password"></div>' +
+        '<div class="fl"><label>New password</label><input class="in" type="password" id="pwN" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small></div>' +
+        '<div class="fl"><label>New password again</label><input class="in" type="password" id="pwN2" required autocomplete="new-password"></div>' +
+        '<div><button class="btn pri"><i class="fas fa-floppy-disk"></i> Change password</button></div></div></form>';
+    $('pwForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if ($('pwN').value !== $('pwN2').value) return toast('New passwords do not match', true);
+        api({ action: 'admin_password', old: $('pwO').value, new: $('pwN').value }).then(r => { if (!r.ok) return toast(r.error, true); toast('Password changed'); $('pwForm').reset(); });
+    });
+}
+
+/* ---------- Helpers ---------- */
+function addDays(ymd, n) { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function niceDate(ymd) { if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd; return new Date(ymd + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
+function initials(n) { return esc(String(n || '?').replace(/^(dr\.?|prof\.?)\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('')); }
+
+/* ---------- Start (pehle se login ho to) ---------- */
+(function () {
+    try {
+        const s = JSON.parse(localStorage.getItem('aamc_adm') || 'null');
+        if (s && s.t && Date.now() - s.at < 6 * 3600 * 1000) { TOKEN = s.t; start(); }
+    } catch (x) {}
+})();
+</script>
+</body>
+</html>
