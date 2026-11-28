@@ -148,10 +148,14 @@ textarea.in { min-height: 90px; resize: vertical; line-height: 1.5; }
         <a data-p="dash"><i class="fas fa-gauge"></i> Dashboard</a>
         <a data-p="bookings"><i class="fas fa-ticket"></i> Online tokens</a>
         <div class="grp">Website content</div>
+        <a data-p="slides"><i class="fas fa-panorama"></i> Home slider <span class="n" id="nSlides">0</span></a>
+        <a data-p="stats"><i class="fas fa-chart-simple"></i> Numbers <span class="n" id="nStats">0</span></a>
         <a data-p="profiles"><i class="fas fa-user-doctor"></i> Doctors <span class="n" id="nProfiles">0</span></a>
         <a data-p="services"><i class="fas fa-briefcase-medical"></i> Services <span class="n" id="nServices">0</span></a>
         <a data-p="news"><i class="fas fa-newspaper"></i> News &amp; notices <span class="n" id="nNews">0</span></a>
         <a data-p="gallery"><i class="fas fa-images"></i> Gallery <span class="n" id="nGallery">0</span></a>
+        <a data-p="videos"><i class="fab fa-youtube"></i> Videos <span class="n" id="nVideos">0</span></a>
+        <a data-p="partners"><i class="fas fa-handshake"></i> Panels &amp; partners <span class="n" id="nPartners">0</span></a>
         <a data-p="faq"><i class="fas fa-circle-question"></i> FAQ <span class="n" id="nFaq">0</span></a>
         <div class="grp">Settings</div>
         <a data-p="site"><i class="fas fa-sliders"></i> Website settings</a>
@@ -242,10 +246,11 @@ function counts() {
     $('sbName').textContent = DATA.site.name || 'Website';
     $('nProfiles').textContent = DATA.content.profiles.length; $('nServices').textContent = DATA.content.services.length;
     $('nNews').textContent = DATA.content.news.length; $('nGallery').textContent = DATA.content.gallery.length; $('nFaq').textContent = DATA.content.faq.length;
+    ['slides', 'stats', 'videos', 'partners'].forEach(t => { $('n' + t[0].toUpperCase() + t.slice(1)).textContent = (DATA.content[t] || []).length; });
 }
 
 /* ---------- Pages ---------- */
-const TITLES = { dash: 'Dashboard', bookings: 'Online tokens', profiles: 'Doctors', services: 'Services', news: 'News & notices', gallery: 'Gallery', faq: 'FAQ', site: 'Website settings', password: 'Change password' };
+const TITLES = { dash: 'Dashboard', bookings: 'Online tokens', slides: 'Home slider', stats: 'Numbers', videos: 'Videos', partners: 'Panels & partners', profiles: 'Doctors', services: 'Services', news: 'News & notices', gallery: 'Gallery', faq: 'FAQ', site: 'Website settings', password: 'Change password' };
 document.querySelectorAll('.side a[data-p]').forEach(a => a.addEventListener('click', () => go(a.dataset.p)));
 function go(p) {
     if (!TITLES[p]) p = 'dash';
@@ -333,6 +338,21 @@ const FORMS = {
     gallery: { one: 'photo', fields: [
         { k: 'image', t: 'image', l: 'Photo', req: true, size: 1400, full: true }, { k: 'caption', l: 'Caption', full: true },
         { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
+    slides: { one: 'slide', help: 'Big photos at the top of the home page. They change every few seconds. Use wide hospital photos (building, reception, OT, lab).', fields: [
+        { k: 'image', t: 'image', l: 'Wide photo', req: true, size: 1900, full: true, help: 'Landscape photo, at least 1600 px wide looks best.' },
+        { k: 'title', l: 'Heading', req: true, full: true, ph: 'e.g. Specialist OPD, six days a week' }, { k: 'text', t: 'area', l: 'Short text', full: true },
+        { k: 'button_text', l: 'Button text', ph: 'e.g. Book OPD token' }, { k: 'button_link', l: 'Button link', ph: '#book  or  #doctors  or  https://…', help: '#book = booking form, #doctors, #services, #contact' },
+        { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
+    stats: { one: 'number', help: 'Big numbers shown on the home page, e.g. 25 Doctors, 60 Beds, 10+ Years. Only add true numbers.', fields: [
+        { k: 'number', l: 'Number', req: true, ph: 'e.g. 25' }, { k: 'suffix', l: 'After number (optional)', ph: 'e.g. +  or  %' },
+        { k: 'label', l: 'Label', req: true, full: true, ph: 'e.g. Specialist doctors' }, { k: 'icon', t: 'icon', l: 'Icon', full: true },
+        { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
+    videos: { one: 'video', help: 'YouTube videos of the hospital (paste the YouTube link).', fields: [
+        { k: 'url', l: 'YouTube link', req: true, full: true, ph: 'https://www.youtube.com/watch?v=…  or  https://youtu.be/…' },
+        { k: 'title', l: 'Title', full: true }, { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
+    partners: { one: 'panel / partner', help: 'Panels, insurance companies and partners. Shown as a row of logos.', fields: [
+        { k: 'name', l: 'Name', req: true, full: true, ph: 'e.g. State Life' }, { k: 'logo', t: 'image', l: 'Logo (optional)', size: 500, full: true },
+        { k: 'link', l: 'Website link (optional)', full: true }, { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
     faq: { one: 'question', fields: [
         { k: 'q', l: 'Question', req: true, full: true }, { k: 'a', t: 'area', l: 'Answer', req: true, full: true },
         { k: 'show', t: 'switch', l: 'Show on website', full: true } ] },
@@ -348,11 +368,16 @@ function pgList(t) {
         if (t === 'services') { th = '<i class="fas ' + esc(r.icon || 'fa-star') + '"></i>'; title = r.title; sub = esc(r.text); }
         if (t === 'news') { th = r.image ? '' : '<i class="fas fa-newspaper"></i>'; title = r.title; sub = esc(r.date ? niceDate(r.date) : '') + (r.text ? ' · ' + esc(r.text) : ''); }
         if (t === 'faq') { th = '<i class="fas fa-circle-question"></i>'; title = r.q; sub = esc(r.a); }
-        const img = t === 'profiles' ? r.photo : t === 'news' || t === 'services' ? r.image : '';
+        if (t === 'slides') { th = '<i class="fas fa-panorama"></i>'; title = r.title; sub = esc(r.text); }
+        if (t === 'stats') { th = '<i class="fas ' + esc(r.icon || 'fa-star') + '"></i>'; title = (r.number || '') + (r.suffix || '') + '  ' + (r.label || ''); sub = ''; }
+        if (t === 'videos') { const yid = ytId(r.url); th = '<i class="fab fa-youtube"></i>'; title = r.title || r.url; sub = esc(r.url) + (yid ? '' : ' <span class="pill r">Not a YouTube link</span>'); }
+        if (t === 'partners') { th = r.logo ? '' : initials(r.name); title = r.name; sub = esc(r.link); }
+        const img = t === 'profiles' ? r.photo : t === 'news' || t === 'services' || t === 'slides' ? r.image : t === 'partners' ? r.logo : t === 'videos' && ytId(r.url) ? 'https://i.ytimg.com/vi/' + ytId(r.url) + '/mqdefault.jpg' : '';
         return '<div class="item' + (r.show === '1' ? '' : ' off') + '"><div class="th" style="' + (img ? 'background-image:url(\'' + esc(img) + '\')' : '') + '">' + (img ? '' : th) + '</div>' +
-            '<div class="tx"><b>' + esc(title) + (r.show === '1' ? '' : ' <span class="pill x">Hidden</span>') + '</b><small>' + (t === 'profiles' ? sub : sub) + '</small></div><div class="ac">' + itemBtns(t, r, i, list.length) + '</div></div>';
+            '<div class="tx"><b>' + esc(title) + (r.show === '1' ? '' : ' <span class="pill x">Hidden</span>') + '</b><small>' + sub + '</small></div><div class="ac">' + itemBtns(t, r, i, list.length) + '</div></div>';
     }).join('') + '</div>';
-    $('page').innerHTML = '<div class="card"><div class="card-h"><i class="fas fa-list"></i> ' + esc(TITLES[t]) + ' <span class="hint" style="font-weight:500">' + list.length + ' item' + (list.length === 1 ? '' : 's') + ' · use the arrows to change order</span><span class="r"><button class="btn pri" onclick="editItem(\'' + t + '\')"><i class="fas fa-plus"></i> Add ' + esc(f.one) + '</button></span></div></div>' + body;
+    $('page').innerHTML = '<div class="card"><div class="card-h"><i class="fas fa-list"></i> ' + esc(TITLES[t]) + ' <span class="hint" style="font-weight:500">' + list.length + ' item' + (list.length === 1 ? '' : 's') + ' · use the arrows to change order</span><span class="r"><button class="btn pri" onclick="editItem(\'' + t + '\')"><i class="fas fa-plus"></i> Add ' + esc(f.one) + '</button></span></div>' +
+        (f.help ? '<div class="card-b hint" style="padding:10px 16px">' + esc(f.help) + '</div>' : '') + '</div>' + body;
 }
 function itemBtns(t, r, i, n) {
     return '<button class="btn sm" title="Up" ' + (i === 0 ? 'disabled' : '') + ' onclick="move(\'' + t + '\',' + i + ',-1)"><i class="fas fa-arrow-up"></i></button>' +
@@ -485,7 +510,8 @@ const SITE_GROUPS = [
     ['Home page', [{ k: 'hero_badge', l: 'Small badge text', full: true }, { k: 'hero_title', l: 'Big heading (line 1)' }, { k: 'hero_highlight', l: 'Big heading (line 2, blue)' },
         { k: 'hero_text', t: 'area', l: 'Text under heading', full: true }, { k: 'hero_urdu', l: 'Urdu line', full: true },
         { k: 'hero_image', t: 'image', l: 'Hospital photo (optional, shows on home page)', size: 1600, full: true }]],
-    ['About', [{ k: 'about_title', l: 'Heading', full: true }, { k: 'about_text', t: 'area', l: 'About text', full: true },
+    ['About', [{ k: 'about_title', l: 'Heading', full: true }, { k: 'tagline', l: 'Small line above heading', full: true }, { k: 'about_text', t: 'area', l: 'About text', full: true },
+        { k: 'mission', t: 'area', l: 'Our mission' }, { k: 'vision', t: 'area', l: 'Our vision' },
         { k: 'about_points', t: 'area', l: 'Points (one per line)', full: true }, { k: 'panels', t: 'area', l: 'Panels / insurance we accept (one per line)', full: true },
         { k: 'about_image', t: 'image', l: 'Photo (optional)', size: 1400, full: true }]],
     ['Contact', [{ k: 'phone', l: 'Phone' }, { k: 'whatsapp', l: 'WhatsApp number', help: 'With country code, no + or spaces: 923481102905' },
@@ -525,6 +551,7 @@ function pgPassword() {
 
 /* ---------- Helpers ---------- */
 function addDays(ymd, n) { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function ytId(u) { const m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
 function niceDate(ymd) { if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd; return new Date(ymd + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
 function initials(n) { return esc(String(n || '?').replace(/^(dr\.?|prof\.?)\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('')); }
 
