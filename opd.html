@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPD Check-up · Al-Abbas Medical Centre</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+.top{background:linear-gradient(135deg,#0f3b7a,#1d4ed8);color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{margin:0;font-size:1.1rem}.top small{opacity:.85;display:block;font-size:.78rem}.top .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid #e8edf4;border-radius:16px;box-shadow:0 4px 16px rgba(15,23,42,.05);padding:16px;margin-bottom:12px}
+input,button{font-family:inherit;font-size:.95rem}
+input{width:100%;border:1.5px solid #dbe3ee;border-radius:10px;padding:10px 12px;margin-top:4px}
+input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+label{font-weight:700;font-size:.8rem;color:#475569;display:block;margin-top:10px}
+.btn{border:1px solid #1d4ed8;background:#1d4ed8;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.55}.btn.g{background:#fff;color:#1e293b;border-color:#e2e8f0}.btn.go{background:#059669;border-color:#059669}.btn.sm{padding:7px 12px;font-size:.84rem}
+.btn.top-b{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);padding:6px 12px;font-size:.82rem}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tabs button{border:1px solid #dbe3ee;background:#fff;border-radius:20px;padding:7px 14px;font-weight:700;cursor:pointer;color:#475569}
+.tabs button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.row{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid #f1f5f9}.row:last-child{border:0}
+.tn{min-width:58px;text-align:center;font-weight:800;font-size:1.15rem;color:#1d4ed8;background:#eff6ff;border-radius:12px;padding:8px 6px}
+.row.done .tn{background:#dcfce7;color:#15803d}.row.ret .tn{background:#fee2e2;color:#b91c1c}
+.nm{flex:1;min-width:0}.nm b{display:block}.nm small{color:#64748b}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:.72rem;font-weight:700}.pill.ok{background:#dcfce7;color:#15803d}.pill.ret{background:#fee2e2;color:#b91c1c}
+.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;margin-top:12px;display:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f172a;color:#fff;border-radius:12px;padding:11px 18px;display:none;z-index:9;max-width:90%}
+.empty{text-align:center;color:#94a3b8;padding:34px 10px}
+#login{max-width:380px;margin:60px auto}
+</style></head><body>
+
+<div id="login" class="card">
+  <h2 style="margin:0 0 4px">OPD Check-up</h2><small style="color:#64748b">Al-Abbas Medical Centre, Umerkot</small>
+  <label>Username</label><input id="u" autocomplete="username" autocapitalize="off">
+  <label>Password</label><input id="p" type="password" autocomplete="current-password">
+  <div class="err" id="lerr"></div>
+  <button class="btn" id="lbtn" style="width:100%;margin-top:14px">Log in</button>
+</div>
+
+<div id="app" style="display:none">
+  <div class="top"><div><h1 id="who">OPD Check-up</h1><small id="sub"></small></div>
+    <div class="r"><button class="btn top-b" id="ref">↻ Refresh</button><button class="btn top-b" id="out">Log out</button></div></div>
+  <div class="wrap">
+    <div class="card" style="padding:12px"><input id="q" placeholder="Search token number or patient name…" style="margin:0"></div>
+    <div class="tabs"><button data-t="wait" class="on">Waiting <span id="cw"></span></button><button data-t="done">Checked up <span id="cd"></span></button><button data-t="all">All</button></div>
+    <div class="card" id="list"></div>
+    <small style="color:#64748b" id="sync"></small>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== Sirf yeh ek line badlein: wohi Google Script /exec URL jo ot.html mein hai ====== */
+const API_URL = 'PASTE_YOUR_GOOGLE_SCRIPT_EXEC_URL_HERE';
+/* ======================================================================================= */
+const API = String(API_URL).trim().replace(/\/+$/, '');
+const $ = id => document.getElementById(id);
+const LS = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
+let TOKEN = LS.get('opd_token'), D = null, TAB = 'wait', busy = false, timer = null;
+
+function call(d){ return fetch(API,{method:'POST',body:JSON.stringify(d)}).then(r=>r.json()).catch(()=>({ok:false,error:'No internet or server not reachable. Please try again.'})); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(m){ const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.display='none',3200); }
+function showLogin(msg){ clearInterval(timer); TOKEN=null; LS.del('opd_token'); $('app').style.display='none'; $('login').style.display='block'; const e=$('lerr'); e.style.display=msg?'block':'none'; e.textContent=msg||''; }
+
+$('lbtn').onclick = async () => {
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API)){ showLogin('API_URL in opd.html is not set.'); return; }
+  $('lbtn').disabled = true;
+  const r = await call({action:'opd_login',username:$('u').value,password:$('p').value});
+  $('lbtn').disabled = false;
+  if(!r.ok){ showLogin(r.error); return; }
+  TOKEN = r.token; LS.set('opd_token', TOKEN); $('p').value=''; start();
+};
+$('p').onkeydown = e => { if(e.key==='Enter') $('lbtn').click(); };
+$('out').onclick = async () => { await call({action:'opd_logout',token:TOKEN}); showLogin(''); };
+$('ref').onclick = () => load(true);
+$('q').oninput = render;
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { TAB=b.dataset.t; document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
+
+async function load(manual){
+  if(busy) return; busy = true;
+  const r = await call({action:'opd_data',token:TOKEN});
+  busy = false;
+  if(r.relogin){ showLogin('Please log in again.'); return; }
+  if(!r.ok){ if(manual) toast(r.error); return; }
+  D = r; render();
+}
+function start(){
+  $('login').style.display='none'; $('app').style.display='block';
+  load(); clearInterval(timer); timer = setInterval(()=>{ if(!document.hidden) load(); }, 30000);
+}
+function tm(s){ const m=/ (\d{2}):(\d{2})/.exec(s||''); if(!m) return ''; let h=+m[1]; const ap=h>=12?'PM':'AM'; h=h%12||12; return h+':'+m[2]+' '+ap; }
+function render(){
+  if(!D) return;
+  $('who').textContent = D.doctor; $('sub').textContent = D.me;
+  const today = (D.now||'').slice(0,10), q = $('q').value.trim().toLowerCase();
+  let all = D.tokens.filter(t => (t.created_at||'').slice(0,10) === today);
+  const nw = all.filter(t=>!t.checked && t.status==='active').length, nd = all.filter(t=>t.checked).length;
+  $('cw').textContent = '('+nw+')'; $('cd').textContent = '('+nd+')';
+  let list = all.filter(t => TAB==='wait' ? (!t.checked && t.status==='active') : TAB==='done' ? t.checked : true);
+  if(q) list = list.filter(t => (t.token_number+' '+t.patient_name).toLowerCase().includes(q));
+  list.sort((a,b)=> (parseInt(a.token_number.replace(/\D/g,''))||0) - (parseInt(b.token_number.replace(/\D/g,''))||0));
+  $('list').innerHTML = list.length ? list.map(t => {
+    const cls = t.checked ? 'done' : (t.status!=='active' ? 'ret' : '');
+    const right = t.checked
+      ? '<span class="pill ok">✔ Checked up</span><br><small style="color:#64748b">'+esc(t.by.replace(' (web)',''))+' · '+tm(t.at)+'</small>'+(t.can_undo?'<br><button class="btn g sm" data-undo="'+esc(t.tid)+'" style="margin-top:6px">Undo</button>':'')
+      : t.status!=='active' ? '<span class="pill ret">'+esc(t.status.charAt(0).toUpperCase()+t.status.slice(1))+'</span>'
+      : '<button class="btn go" data-chk="'+esc(t.tid)+'">Mark checked up</button>';
+    return '<div class="row '+cls+'"><div class="tn">'+esc(t.token_number)+'</div><div class="nm"><b>'+esc(t.patient_name)+'</b><small>'
+      +(D.all_doctors?esc(t.doctor_name)+' · ':'')+tm(t.created_at)+(t.patient_type?' · '+esc(t.patient_type):'')+'</small></div><div style="text-align:right">'+right+'</div></div>';
+  }).join('') : '<div class="empty">'+(TAB==='wait'?'No waiting tokens.':'Nothing here.')+'</div>';
+  $('sync').textContent = D.last_sync ? 'Hospital list updated: '+D.last_sync+' · screen refreshes every 30 sec' : 'Hospital list has not synced yet.';
+}
+$('list').onclick = async e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const tid = b.dataset.chk || b.dataset.undo; if(!tid) return;
+  const undo = !!b.dataset.undo;
+  const t = D.tokens.find(x=>x.tid===tid);
+  if(!undo && !confirm('Mark as CHECKED UP?\n\nToken '+t.token_number+' — '+t.patient_name+'\nThis token cannot be returned after this.')) return;
+  b.disabled = true;
+  const r = await call({action:'opd_mark',token:TOKEN,tid:tid,act:undo?'undo':'check'});
+  if(r.relogin){ showLogin('Please log in again.'); return; }
+  toast(r.ok ? r.msg : r.error);
+  load(true);
+};
+if(TOKEN) start();
+</script></body></html>
