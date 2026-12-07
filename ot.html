@@ -75,6 +75,19 @@ svg.i { width: 18px; height: 18px; flex: none; }
 .empty { text-align: center; padding: 40px 14px; color: #94a3b8; background: #fff; border-radius: 16px; border: 1px dashed var(--line); }
 .sum { background: var(--sky); border: 1px solid #bfdbfe; border-radius: 12px; padding: 9px 12px; font-size: .84rem; color: #1e3a8a; display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .sum b { color: var(--ink); }
+.pre { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.dw { background: #fff; border: 1px solid #e8edf4; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15,23,42,.04); }
+.dw .dh { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 800; color: var(--ink); font-size: .95rem; }
+.dw .dh small { margin-left: auto; font-weight: 600; color: var(--muted); font-size: .75rem; }
+.dwr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 9px 8px; border-radius: 11px; cursor: pointer; align-items: center; }
+.dwr:hover { background: #f8fafc; } .dwr.on { background: var(--sky); box-shadow: inset 0 0 0 1.5px #93c5fd; }
+.dwr .dn { font-weight: 700; color: var(--ink); font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dwr .dn i { font-style: normal; font-weight: 600; color: var(--muted); font-size: .72rem; margin-left: 6px; }
+.dwr .dc { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .76rem; line-height: 1.25; white-space: nowrap; }
+.dwr .dc b { display: block; font-size: 1.25rem; color: var(--blue); }
+.dwr .bar2 { grid-column: 1 / -1; height: 7px; background: #eef2f7; border-radius: 6px; overflow: hidden; }
+.dwr .bar2 span { display: block; height: 100%; background: linear-gradient(90deg, #3b82f6, #1d4ed8); border-radius: 6px; transition: width .35s ease; }
+.dw .hint { font-size: .74rem; color: var(--muted); margin-top: 6px; }
 
 /* Modal */
 .mask { position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
@@ -156,6 +169,14 @@ svg.i { width: 18px; height: 18px; flex: none; }
                 <div><label class="lbl">To</label><input class="in" type="date" id="rTo"></div>
                 <div class="grow"><label class="lbl">Anaesthesia doctor</label><select class="sel" id="rDoc"><option value="">All</option></select></div>
             </div>
+            <div class="pre" id="rPre">
+                <button type="button" class="chip" data-p="today">Today</button>
+                <button type="button" class="chip" data-p="week">Last 7 days</button>
+                <button type="button" class="chip on" data-p="month">This month</button>
+                <button type="button" class="chip" data-p="lmonth">Last month</button>
+                <button type="button" class="chip" data-p="all">All</button>
+            </div>
+            <div class="dw" id="rDw"></div>
             <div class="sum" id="rSum"></div>
             <div class="list" id="recList"></div>
         </div>
@@ -325,10 +346,30 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 function renderRecords() {
     if (!D) return;
     const f = $('rFrom').value, t = $('rTo').value, doc = $('rDoc').value;
-    const list = D.records.filter(r => (!f || r.op_date.slice(0, 10) >= f) && (!t || r.op_date.slice(0, 10) <= t) && (!doc || r.anaesthetist_id === doc))
-        .sort((a, b) => b.op_date.localeCompare(a.op_date));
-    const cnt = {}; list.forEach(r => { cnt[r.anaesthetist_name] = (cnt[r.anaesthetist_name] || 0) + 1; });
-    $('rSum').innerHTML = '<span><b>' + list.length + '</b> operation(s)</span>' + Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map(k => '<span>' + esc(k) + ': <b>' + cnt[k] + '</b></span>').join('');
+    const base = D.records.filter(r => (!f || r.op_date.slice(0, 10) >= f) && (!t || r.op_date.slice(0, 10) <= t));
+    const list = base.filter(r => !doc || r.anaesthetist_id === doc).sort((a, b) => b.op_date.localeCompare(a.op_date));
+
+    /* Doctor-wise count (date filter ke mutabiq, sab doctors dikhte hain) */
+    const by = {};
+    base.forEach(r => {
+        const k = r.anaesthetist_id || r.anaesthetist_name;
+        const o = by[k] || (by[k] = { id: r.anaesthetist_id, name: r.anaesthetist_name || '—', ops: 0, pats: {} });
+        o.ops++; o.pats[r.patient_id] = 1;
+    });
+    const rows = Object.keys(by).map(k => by[k]).sort((a, b) => (b.ops - a.ops) || a.name.localeCompare(b.name));
+    const max = rows.length ? rows[0].ops : 1;
+    const allPats = {}; base.forEach(r => { allPats[r.patient_id] = 1; });
+    $('rDw').innerHTML = '<div class="dh">Doctor-wise count<small>' + base.length + ' operation(s) · ' + Object.keys(allPats).length + ' patient(s)</small></div>'
+        + (rows.length ? rows.map(o => {
+            const np = Object.keys(o.pats).length;
+            return '<div class="dwr' + (doc && doc === o.id ? ' on' : '') + '" data-doc="' + esc(o.id) + '">'
+                + '<div class="dn">' + esc(o.name) + '</div>'
+                + '<div class="dc"><b>' + o.ops + '</b>' + np + ' patient' + (np === 1 ? '' : 's') + '</div>'
+                + '<div class="bar2"><span style="width:' + Math.max(4, Math.round(o.ops * 100 / max)) + '%"></span></div></div>';
+        }).join('') + '<div class="hint">Kisi doctor par tap karein to neeche sirf uske records dikhenge (dobara tap = sab).</div>'
+            : '<div class="empty" style="border:0;padding:18px">No records in these dates.</div>');
+
+    $('rSum').innerHTML = '<span><b>' + list.length + '</b> operation(s) shown</span>' + (doc ? '<span>Filter: <b>' + esc((by[doc] || {}).name || 'doctor') + '</b></span>' : '');
     $('recList').innerHTML = list.length ? list.map(r => '<div class="card"><div class="h"><div>'
         + '<span class="code">' + esc(fmt(r.op_date, true)) + '</span>'
         + '<div class="nm">' + esc(r.patient_name) + '</div>'
@@ -338,7 +379,27 @@ function renderRecords() {
         + '<div class="r"><button type="button" class="btn sm" data-edit="' + esc(r.uid) + '">Edit</button></div></div></div>').join('')
         : '<div class="empty">No records in these dates.</div>';
 }
-['rFrom', 'rTo', 'rDoc'].forEach(id => $(id).addEventListener('change', renderRecords));
+$('rDw').addEventListener('click', e => {
+    const r = e.target.closest('[data-doc]'); if (!r) return;
+    $('rDoc').value = ($('rDoc').value === r.dataset.doc) ? '' : r.dataset.doc;
+    renderRecords();
+});
+function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+$('rPre').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const n = new Date(), p = b.dataset.p;
+    if (p === 'today') { $('rFrom').value = $('rTo').value = ymd(n); }
+    else if (p === 'week') { const s = new Date(n); s.setDate(n.getDate() - 6); $('rFrom').value = ymd(s); $('rTo').value = ymd(n); }
+    else if (p === 'month') { $('rFrom').value = ymd(new Date(n.getFullYear(), n.getMonth(), 1)); $('rTo').value = ymd(n); }
+    else if (p === 'lmonth') { $('rFrom').value = ymd(new Date(n.getFullYear(), n.getMonth() - 1, 1)); $('rTo').value = ymd(new Date(n.getFullYear(), n.getMonth(), 0)); }
+    else { $('rFrom').value = ''; $('rTo').value = ''; }
+    document.querySelectorAll('#rPre .chip').forEach(c => c.classList.toggle('on', c === b));
+    renderRecords();
+});
+['rFrom', 'rTo', 'rDoc'].forEach(id => $(id).addEventListener('change', () => {
+    if (id !== 'rDoc') document.querySelectorAll('#rPre .chip').forEach(c => c.classList.remove('on'));
+    renderRecords();
+}));
 
 /* ---------------- Modal ---------------- */
 document.addEventListener('click', e => {
@@ -383,4 +444,3 @@ if (TOKEN) start();
 </script>
 </body>
 </html>
-
